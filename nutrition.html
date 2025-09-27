@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitQuest - Nutrition</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-dumbbell"></i>
+                <span>FitQuest</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="workout.html" class="nav-link">
+                        <i class="fas fa-dumbbell"></i> Workout
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="achievements.html" class="nav-link">
+                        <i class="fas fa-trophy"></i> Achievements
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">
+                        <i class="fas fa-user"></i> Profile
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="leaderboard.html" class="nav-link">
+                        <i class="fas fa-medal"></i> Leaderboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="challenge.html" class="nav-link">
+                        <i class="fas fa-fire"></i> Challenge
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="nutrition.html" class="nav-link">
+                        <i class="fas fa-apple-alt"></i> Nutrition
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="community.html" class="nav-link">
+                        <i class="fas fa-users"></i> Community
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings.html" class="nav-link">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">
+                        <i class="fas fa-info-circle"></i> About
+                    </a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="nutrition-header">
+                <div class="header-content">
+                    <div class="header-text">
+                        <h1 class="nutrition-title">
+                            <span class="title-icon">🥗</span>
+                            <span class="title-text">Nutrition Guide</span>
+                        </h1>
+                        <p class="nutrition-subtitle">Fuel your fitness journey with healthy eating tips and meal ideas!</p>
+                    </div>
+                    <div class="header-decoration">
+                        <div class="floating-apple">🍎</div>
+                        <div class="floating-water">💧</div>
+                        <div class="floating-leaf">🥬</div>
+                    </div>
+                </div>
+                
+                <div class="nutrition-stats">
+                    <div class="stat-card calories-stats">
+                        <div class="stat-icon">
+                            <i class="fas fa-apple-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value">2,000</span>
+                            <span class="stat-label">Daily Calories</span>
+                        </div>
+                        <div class="stat-glow"></div>
+                    </div>
+                    <div class="stat-card water-stats">
+                        <div class="stat-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value">8</span>
+                            <span class="stat-label">Water Cups</span>
+                        </div>
+                    </div>
+                    <div class="stat-card fruits-stats">
+                        <div class="stat-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value">5</span>
+                            <span class="stat-label">Fruits & Vegetables</span>
+                        </div>
+                        <div class="progress-ring">
+                            <svg class="progress-ring-svg" width="60" height="60">
+                                <circle class="progress-ring-circle" cx="30" cy="30" r="25" fill="transparent" stroke="#e2e8f0" stroke-width="4"/>
+                                <circle class="progress-ring-fill" cx="30" cy="30" r="25" fill="transparent" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nutrition-content">
+                <div class="meal-tips">
+                    <h2>🍽️ Healthy Meal Tips</h2>
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <div class="tip-icon">
+                                <i class="fas fa-sun"></i>
+                            </div>
+                            <div class="tip-content">
+                                <h3>Breakfast</h3>
+                                <p>Start your day with protein and complex carbs. Try oatmeal with berries and nuts, or eggs with whole grain toast.</p>
+                                <div class="tip-examples">
+                                    <span class="example-tag">Oatmeal + Berries</span>
+                                    <span class="example-tag">Greek Yogurt</span>
+                                    <span class="example-tag">Eggs + Toast</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tip-card">
+                            <div class="tip-icon">
+                                <i class="fas fa-sun"></i>
+                            </div>
+                            <div class="tip-content">
+                                <h3>Lunch</h3>
+                                <p>Focus on lean proteins, vegetables, and healthy fats. Salads, grilled chicken, and quinoa bowls are excellent choices.</p>
+                                <div class="tip-examples">
+                                    <span class="example-tag">Grilled Chicken Salad</span>
+                                    <span class="example-tag">Quinoa Bowl</span>
+                                    <span class="example-tag">Turkey Wrap</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tip-card">
+                            <div class="tip-icon">
+                                <i class="fas fa-moon"></i>
+                            </div>
+                            <div class="tip-content">
+                                <h3>Dinner</h3>
+                                <p>Keep it balanced with lean protein, vegetables, and a small portion of complex carbs. Avoid heavy meals before bed.</p>
+                                <div class="tip-examples">
+                                    <span class="example-tag">Salmon + Veggies</span>
+                                    <span class="example-tag">Stir-fry</span>
+                                    <span class="example-tag">Lean Beef + Rice</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tip-card">
+                            <div class="tip-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <div class="tip-content">
+                                <h3>Snacks</h3>
+                                <p>Choose nutrient-dense snacks between meals. Nuts, fruits, and Greek yogurt are great options to keep you energized.</p>
+                                <div class="tip-examples">
+                                    <span class="example-tag">Mixed Nuts</span>
+                                    <span class="example-tag">Apple + PB</span>
+                                    <span class="example-tag">Greek Yogurt</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calorie-chart">
+                    <h2>📊 Calorie Information</h2>
+                    <div class="chart-container">
+                        <canvas id="calorieChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="hydration-tracker">
+                    <h2>💧 Hydration Tracker</h2>
+                    <div class="hydration-card">
+                        <div class="hydration-progress">
+                            <div class="water-bottles">
+                                <div class="water-bottle" data-glasses="1">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="water-bottle" data-glasses="2">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="water-bottle" data-glasses="3">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="water-bottle" data-glasses="4">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="water-bottle" data-glasses="5">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="water-bottle" data-glasses="6">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="water-bottle" data-glasses="7">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="water-bottle" data-glasses="8">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                            </div>
+                            <div class="hydration-stats">
+                                <span class="glasses-consumed">0</span>
+                                <span class="glasses-total">/ 8 glasses</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="addGlass()">
+                            <i class="fas fa-plus"></i> Add Glass
+                        </button>
+                    </div>
+                </div>
+
+                <div class="nutrition-facts">
+                    <h2>📋 Quick Nutrition Facts</h2>
+                    <div class="facts-grid">
+                        <div class="fact-card">
+                            <div class="fact-icon">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <div class="fact-content">
+                                <h3>Calories</h3>
+                                <p>Average daily intake: 2,000-2,500 calories for active adults</p>
+                            </div>
+                        </div>
+                        <div class="fact-card">
+                            <div class="fact-icon">
+                                <i class="fas fa-dumbbell"></i>
+                            </div>
+                            <div class="fact-content">
+                                <h3>Protein</h3>
+                                <p>1.2-2.0g per kg body weight for muscle building</p>
+                            </div>
+                        </div>
+                        <div class="fact-card">
+                            <div class="fact-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div class="fact-content">
+                                <h3>Fiber</h3>
+                                <p>25-35g daily for digestive health and satiety</p>
+                            </div>
+                        </div>
+                        <div class="fact-card">
+                            <div class="fact-icon">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <div class="fact-content">
+                                <h3>Water</h3>
+                                <p>8-10 glasses daily for optimal hydration</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="meal-planning">
+                    <h2>📅 Weekly Meal Planning</h2>
+                    <div class="meal-plan-grid">
+                        <div class="meal-day">
+                            <h4>Monday</h4>
+                            <div class="meal-items">
+                                <div class="meal-item">
+                                    <span class="meal-time">Breakfast</span>
+                                    <span class="meal-name">Oatmeal + Berries</span>
+                                </div>
+                                <div class="meal-item">
+                                    <span class="meal-time">Lunch</span>
+                                    <span class="meal-name">Grilled Chicken Salad</span>
+                                </div>
+                                <div class="meal-item">
+                                    <span class="meal-time">Dinner</span>
+                                    <span class="meal-name">Salmon + Vegetables</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="meal-day">
+                            <h4>Tuesday</h4>
+                            <div class="meal-items">
+                                <div class="meal-item">
+                                    <span class="meal-time">Breakfast</span>
+                                    <span class="meal-name">Greek Yogurt + Nuts</span>
+                                </div>
+                                <div class="meal-item">
+                                    <span class="meal-time">Lunch</span>
+                                    <span class="meal-name">Quinoa Bowl</span>
+                                </div>
+                                <div class="meal-item">
+                                    <span class="meal-time">Dinner</span>
+                                    <span class="meal-name">Turkey + Sweet Potato</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="meal-day">
+                            <h4>Wednesday</h4>
+                            <div class="meal-items">
+                                <div class="meal-item">
+                                    <span class="meal-time">Breakfast</span>
+                                    <span class="meal-name">Eggs + Avocado Toast</span>
+                                </div>
+                                <div class="meal-item">
+                                    <span class="meal-time">Lunch</span>
+                                    <span class="meal-name">Tuna Salad</span>
+                                </div>
+                                <div class="meal-item">
+                                    <span class="meal-time">Dinner</span>
+                                    <span class="meal-name">Chicken Stir-fry</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 FitQuest. Built with 💪 for fitness enthusiasts.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/user.js"></script>
+    <script src="js/storage.js"></script>
+    <script>
+        let calorieChart;
+        let glassesConsumed = 0;
+
+        // Initialize nutrition page
+        document.addEventListener('DOMContentLoaded', function() {
+            createCalorieChart();
+            loadHydrationData();
+        });
+
+        function createCalorieChart() {
+            const ctx = document.getElementById('calorieChart').getContext('2d');
+            
+            calorieChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Apple', 'Banana', 'Chicken Breast', 'Salmon', 'Rice', 'Pasta', 'Bread', 'Eggs'],
+                    datasets: [{
+                        label: 'Calories per 100g',
+                        data: [52, 89, 165, 208, 130, 131, 265, 155],
+                        backgroundColor: [
+                            '#10b981',
+                            '#f59e0b',
+                            '#ef4444',
+                            '#3b82f6',
+                            '#8b5cf6',
+                            '#f97316',
+                            '#84cc16',
+                            '#06b6d4'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Calories'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Food Items'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function loadHydrationData() {
+            const savedGlasses = localStorage.getItem('hydrationGlasses') || '0';
+            glassesConsumed = parseInt(savedGlasses);
+            updateHydrationDisplay();
+        }
+
+        function addGlass() {
+            if (glassesConsumed < 8) {
+                glassesConsumed++;
+                localStorage.setItem('hydrationGlasses', glassesConsumed.toString());
+                updateHydrationDisplay();
+                showHydrationAnimation();
+            } else {
+                alert('Great job! You\'ve reached your daily hydration goal! 💧');
+            }
+        }
+
+        function updateHydrationDisplay() {
+            document.querySelector('.glasses-consumed').textContent = glassesConsumed;
+            
+            // Update water bottles
+            document.querySelectorAll('.water-bottle').forEach((bottle, index) => {
+                if (index < glassesConsumed) {
+                    bottle.classList.add('filled');
+                } else {
+                    bottle.classList.remove('filled');
+                }
+            });
+        }
+
+        function showHydrationAnimation() {
+            const animation = document.createElement('div');
+            animation.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 1rem;
+                font-size: 1.25rem;
+                font-weight: 700;
+                z-index: 1000;
+                animation: hydrationPop 1s ease-out forwards;
+                box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+            `;
+            animation.innerHTML = `
+                <i class="fas fa-tint"></i> +1 Glass of Water!
+            `;
+            
+            document.body.appendChild(animation);
+            
+            setTimeout(() => {
+                document.body.removeChild(animation);
+            }, 1000);
+        }
+
+        // Add CSS for nutrition page
+        const style = document.createElement('style');
+        style.textContent = `
+            /* Header Styles */
+            .nutrition-header {
+                background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+                border-radius: 2rem;
+                padding: 3rem 2rem;
+                margin-bottom: 3rem;
+                position: relative;
+                overflow: hidden;
+                box-shadow: 0 20px 40px rgba(16, 185, 129, 0.3);
+            }
+            
+            .header-content {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                position: relative;
+                z-index: 2;
+                margin-bottom: 2rem;
+            }
+            
+            .nutrition-title {
+                font-size: 3rem;
+                font-weight: 800;
+                color: white;
+                margin-bottom: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .title-icon {
+                font-size: 3.5rem;
+                animation: bounce 2s infinite;
+            }
+            
+            .nutrition-subtitle {
+                font-size: 1.25rem;
+                color: rgba(255, 255, 255, 0.9);
+                margin-bottom: 0;
+            }
+            
+            .header-decoration {
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 200px;
+                height: 200px;
+                pointer-events: none;
+            }
+            
+            .floating-apple, .floating-water, .floating-leaf {
+                position: absolute;
+                font-size: 2rem;
+                animation: float 3s ease-in-out infinite;
+            }
+            
+            .floating-apple {
+                top: 20px;
+                right: 20px;
+                animation-delay: 0s;
+            }
+            
+            .floating-water {
+                top: 60px;
+                right: 80px;
+                animation-delay: 1s;
+            }
+            
+            .floating-leaf {
+                top: 100px;
+                right: 40px;
+                animation-delay: 2s;
+            }
+            
+            /* Stats Cards */
+            .nutrition-stats {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1.5rem;
+                margin-top: 2rem;
+            }
+            
+            .stat-card {
+                background: rgba(255, 255, 255, 0.15);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                border-radius: 1.5rem;
+                padding: 1.5rem;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                position: relative;
+                overflow: hidden;
+                transition: all 0.3s ease;
+            }
+            
+            .stat-card:hover {
+                transform: translateY(-5px);
+                background: rgba(255, 255, 255, 0.25);
+            }
+            
+            .stat-icon {
+                width: 60px;
+                height: 60px;
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 1rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.5rem;
+                color: white;
+            }
+            
+            .stat-info {
+                flex: 1;
+            }
+            
+            .stat-value {
+                display: block;
+                font-size: 2rem;
+                font-weight: 800;
+                color: white;
+                line-height: 1;
+            }
+            
+            .stat-label {
+                font-size: 0.9rem;
+                color: rgba(255, 255, 255, 0.8);
+                font-weight: 500;
+            }
+            
+            .stat-glow {
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+                animation: rotate 4s linear infinite;
+            }
+            
+            .progress-ring {
+                position: absolute;
+                top: 50%;
+                right: 1rem;
+                transform: translateY(-50%);
+            }
+            
+            .progress-ring-svg {
+                transform: rotate(-90deg);
+            }
+            
+            .progress-ring-circle {
+                stroke-dasharray: 157;
+                stroke-dashoffset: 157;
+                transition: stroke-dashoffset 0.5s ease;
+            }
+            
+            .progress-ring-fill {
+                stroke-dasharray: 157;
+                stroke-dashoffset: 157;
+                transition: stroke-dashoffset 0.5s ease;
+            }
+            
+            .meal-tips {
+                margin-bottom: 3rem;
+            }
+            
+            .meal-tips h2 {
+                font-size: 1.75rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin-bottom: 1.5rem;
+            }
+            
+            .tips-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .tip-card {
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-lg);
+                padding: 1.5rem;
+                box-shadow: var(--shadow-sm);
+                transition: var(--transition);
+            }
+            
+            .tip-card:hover {
+                transform: translateY(-2px);
+                box-shadow: var(--shadow-md);
+            }
+            
+            .tip-card {
+                display: flex;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .tip-icon {
+                width: 50px;
+                height: 50px;
+                background: linear-gradient(135deg, #10b981, #3b82f6);
+                border-radius: var(--radius-lg);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-size: 1.25rem;
+                flex-shrink: 0;
+            }
+            
+            .tip-content h3 {
+                font-size: 1.25rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin-bottom: 0.5rem;
+            }
+            
+            .tip-content p {
+                color: var(--text-secondary);
+                margin-bottom: 1rem;
+                line-height: 1.6;
+            }
+            
+            .tip-examples {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            
+            .example-tag {
+                background: var(--primary-color);
+                color: white;
+                padding: 0.25rem 0.75rem;
+                border-radius: var(--radius-sm);
+                font-size: 0.75rem;
+                font-weight: 600;
+            }
+            
+            .calorie-chart {
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-lg);
+                padding: 1.5rem;
+                margin-bottom: 3rem;
+                box-shadow: var(--shadow-sm);
+            }
+            
+            .calorie-chart h2 {
+                font-size: 1.75rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin-bottom: 1.5rem;
+            }
+            
+            .chart-container {
+                height: 400px;
+                position: relative;
+            }
+            
+            .hydration-tracker {
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-lg);
+                padding: 1.5rem;
+                margin-bottom: 3rem;
+                box-shadow: var(--shadow-sm);
+            }
+            
+            .hydration-tracker h2 {
+                font-size: 1.75rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin-bottom: 1.5rem;
+            }
+            
+            .hydration-card {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+            
+            .hydration-progress {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .water-bottles {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1rem;
+            }
+            
+            .water-bottle {
+                width: 50px;
+                height: 50px;
+                border: 2px solid var(--border-color);
+                border-radius: var(--radius-md);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--text-muted);
+                font-size: 1.25rem;
+                transition: var(--transition);
+            }
+            
+            .water-bottle.filled {
+                background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+                color: white;
+                border-color: #3b82f6;
+                animation: waterFill 0.5s ease-out;
+            }
+            
+            @keyframes waterFill {
+                0% { transform: scale(0.8); }
+                50% { transform: scale(1.1); }
+                100% { transform: scale(1); }
+            }
+            
+            .hydration-stats {
+                font-size: 1.5rem;
+                font-weight: 700;
+                color: var(--text-primary);
+            }
+            
+            .glasses-consumed {
+                color: var(--primary-color);
+            }
+            
+            .nutrition-facts {
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-lg);
+                padding: 1.5rem;
+                margin-bottom: 3rem;
+                box-shadow: var(--shadow-sm);
+            }
+            
+            .nutrition-facts h2 {
+                font-size: 1.75rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin-bottom: 1.5rem;
+            }
+            
+            .facts-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+            
+            .fact-card {
+                background: var(--bg-primary);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-md);
+                padding: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .fact-icon {
+                width: 40px;
+                height: 40px;
+                background: var(--primary-color);
+                color: white;
+                border-radius: var(--radius-md);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1rem;
+            }
+            
+            .fact-content h3 {
+                font-size: 1rem;
+                font-weight: 600;
+                color: var(--text-primary);
+                margin-bottom: 0.25rem;
+            }
+            
+            .fact-content p {
+                font-size: 0.875rem;
+                color: var(--text-secondary);
+            }
+            
+            .meal-planning {
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-lg);
+                padding: 1.5rem;
+                box-shadow: var(--shadow-sm);
+            }
+            
+            .meal-planning h2 {
+                font-size: 1.75rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin-bottom: 1.5rem;
+            }
+            
+            .meal-plan-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+            
+            .meal-day {
+                background: var(--bg-primary);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-md);
+                padding: 1rem;
+            }
+            
+            .meal-day h4 {
+                font-size: 1.125rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin-bottom: 1rem;
+                text-align: center;
+            }
+            
+            .meal-items {
+                display: flex;
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            
+            .meal-item {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0.5rem;
+                background: var(--bg-secondary);
+                border-radius: var(--radius-sm);
+            }
+            
+            .meal-time {
+                font-size: 0.75rem;
+                color: var(--text-muted);
+                font-weight: 600;
+                text-transform: uppercase;
+            }
+            
+            .meal-name {
+                font-size: 0.875rem;
+                color: var(--text-primary);
+                font-weight: 500;
+            }
+            
+            @keyframes hydrationPop {
+                0% {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(0.5);
+                }
+                50% {
+                    opacity: 1;
+                    transform: translate(-50%, -50%) scale(1.1);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(1);
+                }
+            }
+            
+            @keyframes bounce {
+                0%, 20%, 50%, 80%, 100% {
+                    transform: translateY(0);
+                }
+                40% {
+                    transform: translateY(-10px);
+                }
+                60% {
+                    transform: translateY(-5px);
+                }
+            }
+            
+            @keyframes float {
+                0%, 100% {
+                    transform: translateY(0px);
+                }
+                50% {
+                    transform: translateY(-20px);
+                }
+            }
+            
+            @keyframes rotate {
+                from {
+                    transform: rotate(0deg);
+                }
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+            
+            @media (max-width: 768px) {
+                .water-bottles {
+                    grid-template-columns: repeat(4, 1fr);
+                }
+                
+                .tips-grid {
+                    grid-template-columns: 1fr;
+                }
+                
+                .facts-grid {
+                    grid-template-columns: 1fr;
+                }
+                
+                .meal-plan-grid {
+                    grid-template-columns: 1fr;
+                }
+                
+                .header-content {
+                    flex-direction: column;
+                    text-align: center;
+                    gap: 2rem;
+                }
+                
+                .header-decoration {
+                    display: none;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

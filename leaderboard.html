@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitQuest - Leaderboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-dumbbell"></i>
+                <span>FitQuest</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="workout.html" class="nav-link">
+                        <i class="fas fa-dumbbell"></i> Workout
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="achievements.html" class="nav-link">
+                        <i class="fas fa-trophy"></i> Achievements
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">
+                        <i class="fas fa-user"></i> Profile
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="leaderboard.html" class="nav-link">
+                        <i class="fas fa-medal"></i> Leaderboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="challenge.html" class="nav-link">
+                        <i class="fas fa-fire"></i> Challenge
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="nutrition.html" class="nav-link">
+                        <i class="fas fa-apple-alt"></i> Nutrition
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="community.html" class="nav-link">
+                        <i class="fas fa-users"></i> Community
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings.html" class="nav-link">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">
+                        <i class="fas fa-info-circle"></i> About
+                    </a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="leaderboard-header">
+                <div class="header-content">
+                    <div class="header-text">
+                        <h1 class="leaderboard-title">
+                            <span class="title-icon">🏆</span>
+                            <span class="title-text">Leaderboard</span>
+                        </h1>
+                        <p class="leaderboard-subtitle">See your ranking among other fitness warriors!</p>
+                    </div>
+                    <div class="header-decoration">
+                        <div class="floating-trophy">🏆</div>
+                        <div class="floating-medal">🥇</div>
+                        <div class="floating-star">⭐</div>
+                    </div>
+                </div>
+                
+                <div class="leaderboard-filters">
+                    <button class="filter-btn active" onclick="filterLeaderboard('all')">
+                        <i class="fas fa-globe"></i> All Time
+                    </button>
+                    <button class="filter-btn" onclick="filterLeaderboard('weekly')">
+                        <i class="fas fa-calendar-week"></i> This Week
+                    </button>
+                    <button class="filter-btn" onclick="filterLeaderboard('monthly')">
+                        <i class="fas fa-calendar-alt"></i> This Month
+                    </button>
+                </div>
+            </div>
+
+            <div class="leaderboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalUsers">1,247</span>
+                        <span class="stat-label">Active Users</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalWorkouts">15,832</span>
+                        <span class="stat-label">Workouts Today</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalXP">2.4M</span>
+                        <span class="stat-label">XP Earned</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="leaderboard-content">
+                <div class="leaderboard-table-container">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>User</th>
+                                <th>Level</th>
+                                <th>XP</th>
+                                <th>Workouts</th>
+                                <th>Streak</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody">
+                            <!-- Leaderboard data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="user-rank-card">
+                    <h3>Your Ranking</h3>
+                    <div class="user-rank-info">
+                        <div class="rank-badge" id="userRank">#1</div>
+                        <div class="user-info">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="user-details">
+                                <span class="user-name" id="userName">You</span>
+                                <span class="user-level" id="userLevel">Bronze</span>
+                            </div>
+                        </div>
+                        <div class="user-stats">
+                            <div class="user-stat">
+                                <span class="stat-value" id="userXP">0</span>
+                                <span class="stat-label">XP</span>
+                            </div>
+                            <div class="user-stat">
+                                <span class="stat-value" id="userWorkouts">0</span>
+                                <span class="stat-label">Workouts</span>
+                            </div>
+                            <div class="user-stat">
+                                <span class="stat-value" id="userStreak">0</span>
+                                <span class="stat-label">Streak</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="leaderboard-actions">
+                <button class="btn btn-primary" onclick="refreshLeaderboard()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+                <button class="btn btn-secondary" onclick="shareRanking()">
+                    <i class="fas fa-share"></i> Share Ranking
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 FitQuest. Built with 💪 for fitness enthusiasts.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/user.js"></script>
+    <script src="js/storage.js"></script>
+    <script>
+        let currentFilter = 'all';
+        let leaderboardData = [];
+
+        // Initialize leaderboard page
+        document.addEventListener('DOMContentLoaded', function() {
+            generateMockData();
+            loadLeaderboard();
+            updateUserRanking();
+        });
+
+        function generateMockData() {
+            const names = [
+                'Ahmed Hassan', 'Fatma Ali', 'Mohamed Khaled', 'Nour Ibrahim', 'Omar Farouk',
+                'Yasmin Ahmed', 'Hassan Mostafa', 'Aya Mahmoud', 'Karim El-Sayed', 'Dina Nasser',
+                'Tarek Fahmy', 'Layla Hassan', 'Amr El-Din', 'Rana Youssef', 'Khaled Mounir',
+                'Mona Abdel-Rahman', 'Sherif Gamal', 'Nada El-Sherif', 'Wael Tarek', 'Hala Fawzy'
+            ];
+            
+            const levels = ['Bronze', 'Silver', 'Gold'];
+            const levelColors = {
+                'Bronze': '#cd7f32',
+                'Silver': '#6b7280', 
+                'Gold': '#f59e0b'
+            };
+
+            leaderboardData = names.map((name, index) => ({
+                rank: index + 1,
+                name: name,
+                level: levels[Math.floor(Math.random() * levels.length)],
+                xp: Math.floor(Math.random() * 500) + 50,
+                workouts: Math.floor(Math.random() * 100) + 10,
+                streak: Math.floor(Math.random() * 30) + 1,
+                isCurrentUser: name === 'Mohamed Khaled' // Mock current user
+            })).sort((a, b) => b.xp - a.xp);
+
+            // Update ranks after sorting
+            leaderboardData.forEach((user, index) => {
+                user.rank = index + 1;
+            });
+        }
+
+        function loadLeaderboard() {
+            const tbody = document.getElementById('leaderboardBody');
+            const currentUser = window.userManager.getUserData();
+            
+            tbody.innerHTML = leaderboardData.map(user => {
+                const isCurrentUser = user.name === currentUser.username || user.isCurrentUser;
+                const rankClass = user.rank <= 3 ? `rank-${user.rank}` : '';
+                
+                return `
+                    <tr class="${isCurrentUser ? 'current-user' : ''} ${rankClass}">
+                        <td class="rank-cell">
+                            <div class="rank-badge rank-${user.rank}">${user.rank}</div>
+                        </td>
+                        <td class="user-cell">
+                            <div class="user-info">
+                                <div class="user-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="user-details">
+                                    <span class="user-name">${user.name}</span>
+                                    ${isCurrentUser ? '<span class="you-badge">You</span>' : ''}
+                                </div>
+                            </div>
+                        </td>
+                        <td class="level-cell">
+                            <span class="level-badge level-${user.level.toLowerCase()}">${user.level}</span>
+                        </td>
+                        <td class="xp-cell">
+                            <span class="xp-value">${user.xp}</span>
+                        </td>
+                        <td class="workouts-cell">
+                            <span class="workouts-value">${user.workouts}</span>
+                        </td>
+                        <td class="streak-cell">
+                            <span class="streak-value">
+                                <i class="fas fa-fire"></i> ${user.streak}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateUserRanking() {
+            const currentUser = window.userManager.getUserData();
+            const userRank = leaderboardData.find(user => user.name === currentUser.username || user.isCurrentUser);
+            
+            if (userRank) {
+                document.getElementById('userRank').textContent = `#${userRank.rank}`;
+                document.getElementById('userName').textContent = currentUser.username;
+                document.getElementById('userLevel').textContent = currentUser.level;
+                document.getElementById('userXP').textContent = currentUser.xp;
+                document.getElementById('userWorkouts').textContent = currentUser.totalWorkouts;
+                document.getElementById('userStreak').textContent = currentUser.streak;
+            }
+        }
+
+        function filterLeaderboard(filter) {
+            currentFilter = filter;
+            
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // In a real app, this would fetch different data based on filter
+            // For now, we'll just show a message
+            console.log(`Filtering by: ${filter}`);
+        }
+
+        function refreshLeaderboard() {
+            // Simulate refresh animation
+            const refreshBtn = event.target;
+            const originalText = refreshBtn.innerHTML;
+            
+            refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+            refreshBtn.disabled = true;
+            
+            setTimeout(() => {
+                generateMockData();
+                loadLeaderboard();
+                updateUserRanking();
+                
+                refreshBtn.innerHTML = originalText;
+                refreshBtn.disabled = false;
+            }, 1500);
+        }
+
+        function shareRanking() {
+            const currentUser = window.userManager.getUserData();
+            const userRank = leaderboardData.find(user => user.name === currentUser.username || user.isCurrentUser);
+            
+            if (userRank) {
+                const shareText = `I'm ranked #${userRank.rank} on FitQuest leaderboard with ${currentUser.xp} XP! 💪 Join me on FitQuest!`;
+                
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'My FitQuest Ranking',
+                        text: shareText,
+                        url: window.location.href
+                    });
+                } else {
+                    // Fallback to clipboard
+                    navigator.clipboard.writeText(shareText).then(() => {
+                        alert('Ranking copied to clipboard!');
+                    });
+                }
+            }
+        }
+
+        // Add CSS for leaderboard
+        const style = document.createElement('style');
+        style.textContent = `
+            /* Header Styles */
+            .leaderboard-header {
+                background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+                border-radius: 2rem;
+                padding: 3rem 2rem;
+                margin-bottom: 3rem;
+                position: relative;
+                overflow: hidden;
+                box-shadow: 0 20px 40px rgba(245, 158, 11, 0.3);
+            }
+            
+            .header-content {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                position: relative;
+                z-index: 2;
+                margin-bottom: 2rem;
+            }
+            
+            .leaderboard-title {
+                font-size: 3rem;
+                font-weight: 800;
+                color: white;
+                margin-bottom: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .title-icon {
+                font-size: 3.5rem;
+                animation: bounce 2s infinite;
+            }
+            
+            .leaderboard-subtitle {
+                font-size: 1.25rem;
+                color: rgba(255, 255, 255, 0.9);
+                margin-bottom: 0;
+            }
+            
+            .header-decoration {
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 200px;
+                height: 200px;
+                pointer-events: none;
+            }
+            
+            .floating-trophy, .floating-medal, .floating-star {
+                position: absolute;
+                font-size: 2rem;
+                animation: float 3s ease-in-out infinite;
+            }
+            
+            .floating-trophy {
+                top: 20px;
+                right: 20px;
+                animation-delay: 0s;
+            }
+            
+            .floating-medal {
+                top: 60px;
+                right: 80px;
+                animation-delay: 1s;
+            }
+            
+            .floating-star {
+                top: 100px;
+                right: 40px;
+                animation-delay: 2s;
+            }
+            
+            .leaderboard-filters {
+                display: flex;
+                gap: 1rem;
+                justify-content: center;
+                flex-wrap: wrap;
+                position: relative;
+                z-index: 2;
+            }
+            
+            .filter-btn {
+                background: var(--bg-secondary);
+                color: var(--text-primary);
+                border: 1px solid var(--border-color);
+                padding: 0.75rem 1.5rem;
+                border-radius: var(--radius-md);
+                cursor: pointer;
+                transition: var(--transition);
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-weight: 500;
+            }
+            
+            .filter-btn:hover {
+                background: var(--primary-color);
+                color: white;
+                border-color: var(--primary-color);
+            }
+            
+            .filter-btn.active {
+                background: var(--primary-color);
+                color: white;
+                border-color: var(--primary-color);
+            }
+            
+            .leaderboard-stats {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1.5rem;
+                margin-bottom: 2rem;
+            }
+            
+            .leaderboard-content {
+                display: grid;
+                grid-template-columns: 1fr 300px;
+                gap: 2rem;
+                margin-bottom: 2rem;
+            }
+            
+            .leaderboard-table-container {
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-lg);
+                overflow: hidden;
+                box-shadow: var(--shadow-sm);
+            }
+            
+            .leaderboard-table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            
+            .leaderboard-table th {
+                background: var(--bg-tertiary);
+                padding: 1rem;
+                text-align: left;
+                font-weight: 600;
+                color: var(--text-primary);
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            .leaderboard-table td {
+                padding: 1rem;
+                border-bottom: 1px solid var(--border-color);
+                vertical-align: middle;
+            }
+            
+            .leaderboard-table tr:hover {
+                background: var(--bg-primary);
+            }
+            
+            .leaderboard-table tr.current-user {
+                background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(245, 158, 11, 0.1));
+                border: 2px solid var(--primary-color);
+            }
+            
+            .rank-badge {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                font-weight: 700;
+                font-size: 0.875rem;
+            }
+            
+            .rank-badge.rank-1 {
+                background: linear-gradient(135deg, #f59e0b, #d97706);
+                color: white;
+            }
+            
+            .rank-badge.rank-2 {
+                background: linear-gradient(135deg, #6b7280, #4b5563);
+                color: white;
+            }
+            
+            .rank-badge.rank-3 {
+                background: linear-gradient(135deg, #cd7f32, #b8860b);
+                color: white;
+            }
+            
+            .rank-badge:not(.rank-1):not(.rank-2):not(.rank-3) {
+                background: var(--bg-tertiary);
+                color: var(--text-secondary);
+            }
+            
+            .user-info {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+            }
+            
+            .user-avatar {
+                width: 40px;
+                height: 40px;
+                background: var(--primary-color);
+                color: white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1rem;
+            }
+            
+            .user-details {
+                display: flex;
+                flex-direction: column;
+            }
+            
+            .user-name {
+                font-weight: 600;
+                color: var(--text-primary);
+            }
+            
+            .you-badge {
+                background: var(--primary-color);
+                color: white;
+                padding: 0.25rem 0.5rem;
+                border-radius: var(--radius-sm);
+                font-size: 0.75rem;
+                font-weight: 600;
+                margin-top: 0.25rem;
+            }
+            
+            .level-badge {
+                padding: 0.25rem 0.75rem;
+                border-radius: var(--radius-sm);
+                font-size: 0.75rem;
+                font-weight: 600;
+                text-transform: uppercase;
+            }
+            
+            .level-badge.level-bronze {
+                background: #cd7f32;
+                color: white;
+            }
+            
+            .level-badge.level-silver {
+                background: #6b7280;
+                color: white;
+            }
+            
+            .level-badge.level-gold {
+                background: #f59e0b;
+                color: white;
+            }
+            
+            .xp-value, .workouts-value {
+                font-weight: 600;
+                color: var(--text-primary);
+            }
+            
+            .streak-value {
+                display: flex;
+                align-items: center;
+                gap: 0.25rem;
+                color: var(--warning-color);
+                font-weight: 600;
+            }
+            
+            .user-rank-card {
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-lg);
+                padding: 1.5rem;
+                box-shadow: var(--shadow-sm);
+                height: fit-content;
+            }
+            
+            .user-rank-card h3 {
+                font-size: 1.25rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin-bottom: 1rem;
+                text-align: center;
+            }
+            
+            .user-rank-info {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .user-rank-info .rank-badge {
+                width: 60px;
+                height: 60px;
+                font-size: 1.25rem;
+            }
+            
+            .user-rank-info .user-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .user-rank-info .user-stats {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+                width: 100%;
+            }
+            
+            .user-stat {
+                text-align: center;
+                padding: 0.5rem;
+                background: var(--bg-primary);
+                border-radius: var(--radius-md);
+                border: 1px solid var(--border-color);
+            }
+            
+            .user-stat .stat-value {
+                display: block;
+                font-size: 1.25rem;
+                font-weight: 700;
+                color: var(--primary-color);
+            }
+            
+            .user-stat .stat-label {
+                font-size: 0.75rem;
+                color: var(--text-secondary);
+                text-transform: uppercase;
+                font-weight: 600;
+            }
+            
+            .leaderboard-actions {
+                display: flex;
+                gap: 1rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            @keyframes bounce {
+                0%, 20%, 50%, 80%, 100% {
+                    transform: translateY(0);
+                }
+                40% {
+                    transform: translateY(-10px);
+                }
+                60% {
+                    transform: translateY(-5px);
+                }
+            }
+            
+            @keyframes float {
+                0%, 100% {
+                    transform: translateY(0px);
+                }
+                50% {
+                    transform: translateY(-20px);
+                }
+            }
+            
+            @media (max-width: 768px) {
+                .leaderboard-content {
+                    grid-template-columns: 1fr;
+                }
+                
+                .leaderboard-table-container {
+                    overflow-x: auto;
+                }
+                
+                .leaderboard-table {
+                    min-width: 600px;
+                }
+                
+                .leaderboard-filters {
+                    flex-direction: column;
+                    align-items: center;
+                }
+                
+                .filter-btn {
+                    width: 200px;
+                    justify-content: center;
+                }
+                
+                .header-content {
+                    flex-direction: column;
+                    text-align: center;
+                    gap: 2rem;
+                }
+                
+                .header-decoration {
+                    display: none;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

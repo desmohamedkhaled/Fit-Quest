@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitQuest - Achievements</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-dumbbell"></i>
+                <span>FitQuest</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="workout.html" class="nav-link">
+                        <i class="fas fa-dumbbell"></i> Workout
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="achievements.html" class="nav-link">
+                        <i class="fas fa-trophy"></i> Achievements
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">
+                        <i class="fas fa-user"></i> Profile
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="leaderboard.html" class="nav-link">
+                        <i class="fas fa-medal"></i> Leaderboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="challenge.html" class="nav-link">
+                        <i class="fas fa-fire"></i> Challenge
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="nutrition.html" class="nav-link">
+                        <i class="fas fa-apple-alt"></i> Nutrition
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="community.html" class="nav-link">
+                        <i class="fas fa-users"></i> Community
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings.html" class="nav-link">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">
+                        <i class="fas fa-info-circle"></i> About
+                    </a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="achievements-header">
+                <div class="header-content">
+                    <div class="header-text">
+                        <h1 class="achievements-title">
+                            <span class="title-icon">🏆</span>
+                            <span class="title-text">Achievements</span>
+                        </h1>
+                        <p class="achievements-subtitle">Earn badges by completing exercises and challenges!</p>
+                    </div>
+                    <div class="header-decoration">
+                        <div class="floating-trophy">🏆</div>
+                        <div class="floating-star">⭐</div>
+                        <div class="floating-medal">🥇</div>
+                    </div>
+                </div>
+                
+                <div class="achievement-stats">
+                    <div class="stat-card unlocked-stats">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="unlockedCount">0</span>
+                            <span class="stat-label">Unlocked</span>
+                        </div>
+                        <div class="stat-glow"></div>
+                    </div>
+                    <div class="stat-card locked-stats">
+                        <div class="stat-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="lockedCount">0</span>
+                            <span class="stat-label">Locked</span>
+                        </div>
+                    </div>
+                    <div class="stat-card progress-stats">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="completionRate">0%</span>
+                            <span class="stat-label">Completed</span>
+                        </div>
+                        <div class="progress-ring">
+                            <svg class="progress-ring-svg" width="60" height="60">
+                                <circle class="progress-ring-circle" cx="30" cy="30" r="25" fill="transparent" stroke="#e2e8f0" stroke-width="4"/>
+                                <circle class="progress-ring-fill" cx="30" cy="30" r="25" fill="transparent" stroke="#6366f1" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="achievements-grid">
+                <!-- First Workout Achievement -->
+                <div class="achievement-card card" id="first-workout">
+                    <div class="achievement-glow"></div>
+                    <div class="achievement-icon">
+                        <i class="fas fa-dumbbell"></i>
+                        <div class="icon-bg"></div>
+                    </div>
+                    <div class="achievement-content">
+                        <div class="achievement-header">
+                            <h3 class="achievement-title">First Workout 🏅</h3>
+                            <div class="achievement-badge">New</div>
+                        </div>
+                        <p class="achievement-description">Complete your first workout</p>
+                        <div class="achievement-progress">
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                    <div class="progress-shine"></div>
+                                </div>
+                                <span class="progress-text">0/1</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="achievement-status locked">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="achievement-particles"></div>
+                </div>
+
+                <!-- 5 Workouts Achievement -->
+                <div class="achievement-card card" id="five-workouts">
+                    <div class="achievement-glow"></div>
+                    <div class="achievement-icon">
+                        <i class="fas fa-fire"></i>
+                        <div class="icon-bg"></div>
+                    </div>
+                    <div class="achievement-content">
+                        <div class="achievement-header">
+                            <h3 class="achievement-title">Getting Started 🔥</h3>
+                            <div class="achievement-badge">Easy</div>
+                        </div>
+                        <p class="achievement-description">Complete 5 workouts</p>
+                        <div class="achievement-progress">
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                    <div class="progress-shine"></div>
+                                </div>
+                                <span class="progress-text">0/5</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="achievement-status locked">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="achievement-particles"></div>
+                </div>
+
+                <!-- 7 Day Streak Achievement -->
+                <div class="achievement-card card" id="seven-streak">
+                    <div class="achievement-glow"></div>
+                    <div class="achievement-icon">
+                        <i class="fas fa-calendar-week"></i>
+                        <div class="icon-bg"></div>
+                    </div>
+                    <div class="achievement-content">
+                        <div class="achievement-header">
+                            <h3 class="achievement-title">7 Day Streak 🔥</h3>
+                            <div class="achievement-badge">Medium</div>
+                        </div>
+                        <p class="achievement-description">Work out for 7 consecutive days</p>
+                        <div class="achievement-progress">
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                    <div class="progress-shine"></div>
+                                </div>
+                                <span class="progress-text">0/7</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="achievement-status locked">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="achievement-particles"></div>
+                </div>
+
+                <!-- 100 XP Achievement -->
+                <div class="achievement-card card" id="hundred-xp">
+                    <div class="achievement-glow"></div>
+                    <div class="achievement-icon">
+                        <i class="fas fa-star"></i>
+                        <div class="icon-bg"></div>
+                    </div>
+                    <div class="achievement-content">
+                        <div class="achievement-header">
+                            <h3 class="achievement-title">Hundred Club 💯</h3>
+                            <div class="achievement-badge">Advanced</div>
+                        </div>
+                        <p class="achievement-description">Earn 100 experience points</p>
+                        <div class="achievement-progress">
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                    <div class="progress-shine"></div>
+                                </div>
+                                <span class="progress-text">0/100</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="achievement-status locked">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="achievement-particles"></div>
+                </div>
+
+                <!-- 10 Exercises Achievement -->
+                <div class="achievement-card card" id="ten-exercises">
+                    <div class="achievement-glow"></div>
+                    <div class="achievement-icon">
+                        <i class="fas fa-list-check"></i>
+                        <div class="icon-bg"></div>
+                    </div>
+                    <div class="achievement-content">
+                        <div class="achievement-header">
+                            <h3 class="achievement-title">Exercise Master 🎯</h3>
+                            <div class="achievement-badge">Medium</div>
+                        </div>
+                        <p class="achievement-description">Complete 10 different exercises</p>
+                        <div class="achievement-progress">
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                    <div class="progress-shine"></div>
+                                </div>
+                                <span class="progress-text">0/10</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="achievement-status locked">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="achievement-particles"></div>
+                </div>
+
+                <!-- 30 Day Streak Achievement -->
+                <div class="achievement-card card" id="thirty-streak">
+                    <div class="achievement-glow"></div>
+                    <div class="achievement-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                        <div class="icon-bg"></div>
+                    </div>
+                    <div class="achievement-content">
+                        <div class="achievement-header">
+                            <h3 class="achievement-title">Monthly Warrior 📅</h3>
+                            <div class="achievement-badge">Hard</div>
+                        </div>
+                        <p class="achievement-description">Work out for 30 consecutive days</p>
+                        <div class="achievement-progress">
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                    <div class="progress-shine"></div>
+                                </div>
+                                <span class="progress-text">0/30</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="achievement-status locked">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="achievement-particles"></div>
+                </div>
+
+                <!-- 500 XP Achievement -->
+                <div class="achievement-card card" id="five-hundred-xp">
+                    <div class="achievement-glow"></div>
+                    <div class="achievement-icon">
+                        <i class="fas fa-gem"></i>
+                        <div class="icon-bg"></div>
+                    </div>
+                    <div class="achievement-content">
+                        <div class="achievement-header">
+                            <h3 class="achievement-title">Point Collector 💎</h3>
+                            <div class="achievement-badge">Rare</div>
+                        </div>
+                        <p class="achievement-description">Earn 500 experience points</p>
+                        <div class="achievement-progress">
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                    <div class="progress-shine"></div>
+                                </div>
+                                <span class="progress-text">0/500</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="achievement-status locked">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="achievement-particles"></div>
+                </div>
+
+                <!-- Challenge Master Achievement -->
+                <div class="achievement-card card" id="challenge-master">
+                    <div class="achievement-glow"></div>
+                    <div class="achievement-icon">
+                        <i class="fas fa-fire"></i>
+                        <div class="icon-bg"></div>
+                    </div>
+                    <div class="achievement-content">
+                        <div class="achievement-header">
+                            <h3 class="achievement-title">Challenge Master 🏆</h3>
+                            <div class="achievement-badge">Advanced</div>
+                        </div>
+                        <p class="achievement-description">Complete 5 daily challenges</p>
+                        <div class="achievement-progress">
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                    <div class="progress-shine"></div>
+                                </div>
+                                <span class="progress-text">0/5</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="achievement-status locked">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="achievement-particles"></div>
+                </div>
+
+                <!-- Perfect Week Achievement -->
+                <div class="achievement-card card" id="perfect-week">
+                    <div class="achievement-glow"></div>
+                    <div class="achievement-icon">
+                        <i class="fas fa-calendar-check"></i>
+                        <div class="icon-bg"></div>
+                    </div>
+                    <div class="achievement-content">
+                        <div class="achievement-header">
+                            <h3 class="achievement-title">Perfect Week ✨</h3>
+                            <div class="achievement-badge">Hard</div>
+                        </div>
+                        <p class="achievement-description">Work out every day for a week</p>
+                        <div class="achievement-progress">
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                    <div class="progress-shine"></div>
+                                </div>
+                                <span class="progress-text">0/7</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="achievement-status locked">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="achievement-particles"></div>
+                </div>
+
+                <!-- Legend Achievement -->
+                <div class="achievement-card card" id="legend">
+                    <div class="achievement-glow"></div>
+                    <div class="achievement-icon">
+                        <i class="fas fa-crown"></i>
+                        <div class="icon-bg"></div>
+                    </div>
+                    <div class="achievement-content">
+                        <div class="achievement-header">
+                            <h3 class="achievement-title">The Legend 👑</h3>
+                            <div class="achievement-badge">Legendary</div>
+                        </div>
+                        <p class="achievement-description">Reach Gold level (151+ points)</p>
+                        <div class="achievement-progress">
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                    <div class="progress-shine"></div>
+                                </div>
+                                <span class="progress-text">0/151</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="achievement-status locked">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="achievement-particles"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 FitQuest. Built with 💪 for fitness enthusiasts.</p>
+        </div>
+    </footer>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="workout.html" class="mobile-nav-item">
+            <i class="fas fa-dumbbell"></i>
+            <span>Workout</span>
+        </a>
+        <a href="achievements.html" class="mobile-nav-item active">
+            <i class="fas fa-trophy"></i>
+            <span>Achievements</span>
+        </a>
+        <a href="profile.html" class="mobile-nav-item">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <script src="js/app.js"></script>
+    <script src="js/user.js"></script>
+    <script src="js/storage.js"></script>
+    <script>
+        // Initialize achievements page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAchievements();
+            updateAchievementStats();
+        });
+
+        function loadAchievements() {
+            const userData = window.userManager.getUserData();
+            const achievements = getAchievementDefinitions();
+            
+            achievements.forEach((achievement, index) => {
+                const card = document.getElementById(achievement.id);
+                if (!card) return;
+                
+                const progress = calculateAchievementProgress(achievement, userData);
+                const isUnlocked = progress >= 100;
+                
+                // Add staggered animation delay
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.classList.add('fade-in-up');
+                
+                // Update progress bar with animation
+                const progressFill = card.querySelector('.progress-fill');
+                const progressText = card.querySelector('.progress-text');
+                const statusIcon = card.querySelector('.achievement-status');
+                
+                if (progressFill) {
+                    setTimeout(() => {
+                        progressFill.style.width = `${Math.min(progress, 100)}%`;
+                    }, 500 + (index * 100));
+                }
+                
+                if (progressText) {
+                    const currentProgress = Math.min(Math.round(progress), 100);
+                    progressText.textContent = `${currentProgress}/${achievement.target}`;
+                }
+                
+                if (isUnlocked) {
+                    card.classList.add('unlocked');
+                    statusIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+                    statusIcon.classList.remove('locked');
+                    statusIcon.classList.add('unlocked');
+                    
+                    // Add special effects for unlocked achievements
+                    card.querySelector('.achievement-glow').style.opacity = '1';
+                    
+                    // Trigger confetti for newly unlocked achievements
+                    if (progress >= 100 && !card.classList.contains('was-unlocked')) {
+                        card.classList.add('was-unlocked');
+                        setTimeout(() => {
+                            triggerAchievementConfetti();
+                        }, 1000 + (index * 200));
+                    }
+                }
+                
+                // Add hover effects
+                card.addEventListener('mouseenter', () => {
+                    if (!isUnlocked) {
+                        card.style.transform = 'translateY(-8px) scale(1.02)';
+                    }
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    if (!isUnlocked) {
+                        card.style.transform = 'translateY(0) scale(1)';
+                    }
+                });
+            });
+        }
+
+        function getAchievementDefinitions() {
+            return [
+                { id: 'first-workout', target: 1, type: 'workouts' },
+                { id: 'five-workouts', target: 5, type: 'workouts' },
+                { id: 'seven-streak', target: 7, type: 'streak' },
+                { id: 'hundred-xp', target: 100, type: 'xp' },
+                { id: 'ten-exercises', target: 10, type: 'exercises' },
+                { id: 'thirty-streak', target: 30, type: 'streak' },
+                { id: 'five-hundred-xp', target: 500, type: 'xp' },
+                { id: 'challenge-master', target: 5, type: 'challenges' },
+                { id: 'perfect-week', target: 7, type: 'perfect-week' },
+                { id: 'legend', target: 151, type: 'xp' }
+            ];
+        }
+
+        function calculateAchievementProgress(achievement, userData) {
+            switch (achievement.type) {
+                case 'workouts':
+                    return (userData.totalWorkouts / achievement.target) * 100;
+                case 'streak':
+                    return (userData.streak / achievement.target) * 100;
+                case 'xp':
+                    return (userData.xp / achievement.target) * 100;
+                case 'exercises':
+                    return (userData.exercisesCompleted / achievement.target) * 100;
+                case 'challenges':
+                    // This would need to be tracked separately
+                    return 0;
+                case 'perfect-week':
+                    // This would need to be tracked separately
+                    return 0;
+                default:
+                    return 0;
+            }
+        }
+
+        function updateAchievementStats() {
+            const userData = window.userManager.getUserData();
+            const achievements = getAchievementDefinitions();
+            
+            let unlockedCount = 0;
+            let totalCount = achievements.length;
+            
+            achievements.forEach(achievement => {
+                const progress = calculateAchievementProgress(achievement, userData);
+                if (progress >= 100) {
+                    unlockedCount++;
+                }
+            });
+            
+            const lockedCount = totalCount - unlockedCount;
+            const completionRate = Math.round((unlockedCount / totalCount) * 100);
+            
+            // Animate stats update
+            animateValue('unlockedCount', 0, unlockedCount, 1000);
+            animateValue('lockedCount', 0, lockedCount, 1000);
+            animateValue('completionRate', 0, completionRate, 1000, '%');
+            
+            // Update progress ring
+            updateProgressRing(completionRate);
+        }
+        
+        function animateValue(elementId, start, end, duration, suffix = '') {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+            
+            const startTime = performance.now();
+            
+            function updateValue(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                const current = Math.round(start + (end - start) * progress);
+                element.textContent = current + suffix;
+                
+                if (progress < 1) {
+                    requestAnimationFrame(updateValue);
+                }
+            }
+            
+            requestAnimationFrame(updateValue);
+        }
+        
+        function updateProgressRing(percentage) {
+            const circle = document.querySelector('.progress-ring-fill');
+            if (!circle) return;
+            
+            const radius = 25;
+            const circumference = 2 * Math.PI * radius;
+            const offset = circumference - (percentage / 100) * circumference;
+            
+            circle.style.strokeDasharray = circumference;
+            circle.style.strokeDashoffset = offset;
+        }
+
+        function triggerAchievementConfetti() {
+            if (typeof confetti !== 'undefined') {
+                // Achievement unlock confetti
+                confetti({
+                    particleCount: 150,
+                    spread: 60,
+                    origin: { y: 0.6 },
+                    colors: ['#f59e0b', '#ffd700', '#ffb347', '#10b981', '#6366f1']
+                });
+                
+                // Additional burst
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 100,
+                        spread: 50,
+                        origin: { y: 0.6 },
+                        colors: ['#f59e0b', '#ffd700', '#10b981']
+                    });
+                }, 300);
+            }
+        }
+
+        // Add CSS for achievement animations
+        const style = document.createElement('style');
+        style.textContent = `
+            /* Header Styles */
+            .achievements-header {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                border-radius: 2rem;
+                padding: 3rem 2rem;
+                margin-bottom: 3rem;
+                position: relative;
+                overflow: hidden;
+                box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+            }
+            
+            .header-content {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                position: relative;
+                z-index: 2;
+            }
+            
+            .achievements-title {
+                font-size: 3rem;
+                font-weight: 800;
+                color: white;
+                margin-bottom: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .title-icon {
+                font-size: 3.5rem;
+                animation: bounce 2s infinite;
+            }
+            
+            .achievements-subtitle {
+                font-size: 1.25rem;
+                color: rgba(255, 255, 255, 0.9);
+                margin-bottom: 0;
+            }
+            
+            .header-decoration {
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 200px;
+                height: 200px;
+                pointer-events: none;
+            }
+            
+            .floating-trophy, .floating-star, .floating-medal {
+                position: absolute;
+                font-size: 2rem;
+                animation: float 3s ease-in-out infinite;
+            }
+            
+            .floating-trophy {
+                top: 20px;
+                right: 20px;
+                animation-delay: 0s;
+            }
+            
+            .floating-star {
+                top: 60px;
+                right: 80px;
+                animation-delay: 1s;
+            }
+            
+            .floating-medal {
+                top: 100px;
+                right: 40px;
+                animation-delay: 2s;
+            }
+            
+            /* Stats Cards */
+            .achievement-stats {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1.5rem;
+                margin-top: 2rem;
+            }
+            
+            .stat-card {
+                background: rgba(255, 255, 255, 0.15);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                border-radius: 1.5rem;
+                padding: 1.5rem;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                position: relative;
+                overflow: hidden;
+                transition: all 0.3s ease;
+            }
+            
+            .stat-card:hover {
+                transform: translateY(-5px);
+                background: rgba(255, 255, 255, 0.25);
+            }
+            
+            .stat-icon {
+                width: 60px;
+                height: 60px;
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 1rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.5rem;
+                color: white;
+            }
+            
+            .stat-info {
+                flex: 1;
+            }
+            
+            .stat-value {
+                display: block;
+                font-size: 2rem;
+                font-weight: 800;
+                color: white;
+                line-height: 1;
+            }
+            
+            .stat-label {
+                font-size: 0.9rem;
+                color: rgba(255, 255, 255, 0.8);
+                font-weight: 500;
+            }
+            
+            .stat-glow {
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+                animation: rotate 4s linear infinite;
+            }
+            
+            .progress-ring {
+                position: absolute;
+                top: 50%;
+                right: 1rem;
+                transform: translateY(-50%);
+            }
+            
+            .progress-ring-svg {
+                transform: rotate(-90deg);
+            }
+            
+            .progress-ring-circle {
+                stroke-dasharray: 157;
+                stroke-dashoffset: 157;
+                transition: stroke-dashoffset 0.5s ease;
+            }
+            
+            .progress-ring-fill {
+                stroke-dasharray: 157;
+                stroke-dashoffset: 157;
+                transition: stroke-dashoffset 0.5s ease;
+            }
+            
+            /* Achievement Cards */
+            .achievements-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+                gap: 2rem;
+                margin-top: 2rem;
+            }
+            
+            .achievement-card {
+                background: linear-gradient(145deg, #ffffff, #f8fafc);
+                border: 1px solid #e2e8f0;
+                border-radius: 1.5rem;
+                padding: 2rem;
+                display: flex;
+                align-items: center;
+                gap: 1.5rem;
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .achievement-card:hover {
+                transform: translateY(-8px) scale(1.02);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            }
+            
+            .achievement-card.unlocked {
+                background: linear-gradient(145deg, #fef3c7, #fde68a);
+                border-color: #f59e0b;
+                box-shadow: 0 8px 32px rgba(245, 158, 11, 0.3);
+            }
+            
+            .achievement-glow {
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                right: -2px;
+                bottom: -2px;
+                background: linear-gradient(45deg, #6366f1, #8b5cf6, #ec4899, #f59e0b);
+                border-radius: 1.5rem;
+                z-index: -1;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+            
+            .achievement-card:hover .achievement-glow {
+                opacity: 1;
+            }
+            
+            .achievement-icon {
+                width: 80px;
+                height: 80px;
+                background: linear-gradient(135deg, #6366f1, #8b5cf6);
+                border-radius: 1.5rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+                color: white;
+                transition: all 0.3s ease;
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .achievement-card.unlocked .achievement-icon {
+                background: linear-gradient(135deg, #f59e0b, #d97706);
+                animation: pulse 2s infinite;
+            }
+            
+            .icon-bg {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+                transform: translateX(-100%);
+                transition: transform 0.6s ease;
+            }
+            
+            .achievement-card:hover .icon-bg {
+                transform: translateX(100%);
+            }
+            
+            .achievement-content {
+                flex: 1;
+            }
+            
+            .achievement-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 0.5rem;
+            }
+            
+            .achievement-title {
+                font-size: 1.5rem;
+                font-weight: 700;
+                color: #1e293b;
+                margin: 0;
+            }
+            
+            .achievement-badge {
+                background: linear-gradient(135deg, #6366f1, #8b5cf6);
+                color: white;
+                padding: 0.25rem 0.75rem;
+                border-radius: 1rem;
+                font-size: 0.75rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+            
+            .achievement-description {
+                color: #64748b;
+                margin-bottom: 1.5rem;
+                font-size: 1rem;
+            }
+            
+            .progress-container {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .progress-bar {
+                flex: 1;
+                height: 12px;
+                background: #e2e8f0;
+                border-radius: 6px;
+                overflow: hidden;
+                position: relative;
+            }
+            
+            .progress-fill {
+                height: 100%;
+                background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+                border-radius: 6px;
+                transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+                position: relative;
+            }
+            
+            .progress-shine {
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+                animation: shine 2s infinite;
+            }
+            
+            .progress-text {
+                font-size: 0.9rem;
+                font-weight: 600;
+                color: #64748b;
+                min-width: 80px;
+                text-align: right;
+            }
+            
+            .achievement-status {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.5rem;
+                transition: all 0.3s ease;
+            }
+            
+            .achievement-status.locked {
+                background: #f1f5f9;
+                color: #94a3b8;
+            }
+            
+            .achievement-status.unlocked {
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                animation: achievementUnlock 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+            }
+            
+            .achievement-particles {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                pointer-events: none;
+                overflow: hidden;
+            }
+            
+            .achievement-particles::before,
+            .achievement-particles::after {
+                content: '';
+                position: absolute;
+                width: 4px;
+                height: 4px;
+                background: #f59e0b;
+                border-radius: 50%;
+                animation: particle 3s infinite;
+            }
+            
+            .achievement-particles::before {
+                top: 20%;
+                left: 20%;
+                animation-delay: 0s;
+            }
+            
+            .achievement-particles::after {
+                top: 60%;
+                right: 20%;
+                animation-delay: 1.5s;
+            }
+            
+            /* Animations */
+            @keyframes bounce {
+                0%, 20%, 50%, 80%, 100% {
+                    transform: translateY(0);
+                }
+                40% {
+                    transform: translateY(-10px);
+                }
+                60% {
+                    transform: translateY(-5px);
+                }
+            }
+            
+            @keyframes float {
+                0%, 100% {
+                    transform: translateY(0px);
+                }
+                50% {
+                    transform: translateY(-20px);
+                }
+            }
+            
+            @keyframes rotate {
+                from {
+                    transform: rotate(0deg);
+                }
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+            
+            @keyframes pulse {
+                0%, 100% {
+                    transform: scale(1);
+                }
+                50% {
+                    transform: scale(1.05);
+                }
+            }
+            
+            @keyframes shine {
+                0% {
+                    left: -100%;
+                }
+                100% {
+                    left: 100%;
+                }
+            }
+            
+            @keyframes achievementUnlock {
+                0% {
+                    transform: scale(0.3);
+                    opacity: 0;
+                }
+                50% {
+                    transform: scale(1.2);
+                }
+                100% {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes particle {
+                0% {
+                    transform: translateY(0) scale(0);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-100px) scale(1);
+                    opacity: 0;
+                }
+            }
+            
+            /* Fade in animation */
+            .fade-in-up {
+                animation: fadeInUp 0.6s ease-out forwards;
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            
+            @keyframes fadeInUp {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            /* Enhanced hover effects */
+            .achievement-card:hover .achievement-icon {
+                transform: scale(1.1) rotate(5deg);
+            }
+            
+            .achievement-card:hover .achievement-title {
+                color: #6366f1;
+            }
+            
+            .achievement-card:hover .progress-fill {
+                box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+            }
+            
+            /* Special effects for unlocked achievements */
+            .achievement-card.unlocked:hover {
+                transform: translateY(-12px) scale(1.03);
+                box-shadow: 0 25px 50px rgba(245, 158, 11, 0.4);
+            }
+            
+            .achievement-card.unlocked .achievement-icon {
+                box-shadow: 0 0 30px rgba(245, 158, 11, 0.6);
+            }
+            
+            /* Loading animation for progress bars */
+            .progress-fill {
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .progress-fill::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+                animation: progressShine 2s infinite;
+            }
+            
+            @keyframes progressShine {
+                0% {
+                    left: -100%;
+                }
+                100% {
+                    left: 100%;
+                }
+            }
+            
+            /* Responsive Design */
+            @media (max-width: 768px) {
+                .achievements-header {
+                    padding: 2rem 1.5rem;
+                }
+                
+                .header-content {
+                    flex-direction: column;
+                    text-align: center;
+                    gap: 2rem;
+                }
+                
+                .achievements-title {
+                    font-size: 2.5rem;
+                }
+                
+                .achievement-stats {
+                    grid-template-columns: 1fr;
+                }
+                
+                .achievements-grid {
+                    grid-template-columns: 1fr;
+                }
+                
+                .achievement-card {
+                    flex-direction: column;
+                    text-align: center;
+                    padding: 1.5rem;
+                }
+                
+                .achievement-icon {
+                    width: 60px;
+                    height: 60px;
+                    font-size: 1.5rem;
+                }
+                
+                .progress-container {
+                    flex-direction: column;
+                    gap: 0.5rem;
+                }
+                
+                .header-decoration {
+                    display: none;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

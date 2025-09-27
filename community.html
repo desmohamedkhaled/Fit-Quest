@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitQuest - Community</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-dumbbell"></i>
+                <span>FitQuest</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="workout.html" class="nav-link">
+                        <i class="fas fa-dumbbell"></i> Workout
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="achievements.html" class="nav-link">
+                        <i class="fas fa-trophy"></i> Achievements
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">
+                        <i class="fas fa-user"></i> Profile
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="leaderboard.html" class="nav-link">
+                        <i class="fas fa-medal"></i> Leaderboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="challenge.html" class="nav-link">
+                        <i class="fas fa-fire"></i> Challenge
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="nutrition.html" class="nav-link">
+                        <i class="fas fa-apple-alt"></i> Nutrition
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="community.html" class="nav-link">
+                        <i class="fas fa-users"></i> Community
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings.html" class="nav-link">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">
+                        <i class="fas fa-info-circle"></i> About
+                    </a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="community-header">
+                <div class="header-content">
+                    <div class="header-text">
+                        <h1 class="community-title">
+                            <span class="title-icon">👥</span>
+                            <span class="title-text">Community</span>
+                        </h1>
+                        <p class="community-subtitle">Connect with fitness warriors and share your journey!</p>
+                    </div>
+                    <div class="header-decoration">
+                        <div class="floating-users">👥</div>
+                        <div class="floating-heart">❤️</div>
+                        <div class="floating-chat">💬</div>
+                    </div>
+                </div>
+                
+                <div class="community-stats">
+                    <div class="stat-card members-stats">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value">1,247</span>
+                            <span class="stat-label">Active Members</span>
+                        </div>
+                        <div class="stat-glow"></div>
+                    </div>
+                    <div class="stat-card posts-stats">
+                        <div class="stat-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value">3,456</span>
+                            <span class="stat-label">Posts Today</span>
+                        </div>
+                    </div>
+                    <div class="stat-card likes-stats">
+                        <div class="stat-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value">12,890</span>
+                            <span class="stat-label">Likes Today</span>
+                        </div>
+                        <div class="progress-ring">
+                            <svg class="progress-ring-svg" width="60" height="60">
+                                <circle class="progress-ring-circle" cx="30" cy="30" r="25" fill="transparent" stroke="#e2e8f0" stroke-width="4"/>
+                                <circle class="progress-ring-fill" cx="30" cy="30" r="25" fill="transparent" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="community-content">
+                <div class="post-composer">
+                    <h3>Share Your Progress</h3>
+                    <div class="composer-card">
+                        <div class="composer-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="composer-content">
+                            <textarea placeholder="What's your fitness update today? Share your achievements, ask questions, or motivate others! 💪" id="postText"></textarea>
+                            <div class="composer-actions">
+                                <button class="btn btn-secondary" onclick="addEmoji('💪')">
+                                    <i class="fas fa-smile"></i> Add Emoji
+                                </button>
+                                <button class="btn btn-primary" onclick="createPost()">
+                                    <i class="fas fa-paper-plane"></i> Post
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="posts-feed">
+                    <div class="feed-header">
+                        <h3>Recent Activity</h3>
+                        <div class="feed-filters">
+                            <button class="filter-btn active" onclick="filterPosts('all')">All</button>
+                            <button class="filter-btn" onclick="filterPosts('achievements')">Achievements</button>
+                            <button class="filter-btn" onclick="filterPosts('workouts')">Workouts</button>
+                            <button class="filter-btn" onclick="filterPosts('tips')">Tips</button>
+                        </div>
+                    </div>
+
+                    <div class="posts-list" id="postsList">
+                        <!-- Posts will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="community-features">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Find Workout Buddies</h3>
+                            <p>Connect with people who share your fitness goals and workout together!</p>
+                            <button class="btn btn-secondary">Find Buddies</button>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Share Achievements</h3>
+                            <p>Celebrate your milestones and inspire others with your fitness journey.</p>
+                            <button class="btn btn-secondary">Share Achievement</button>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Get Tips & Advice</h3>
+                            <p>Learn from experienced fitness enthusiasts and share your own knowledge.</p>
+                            <button class="btn btn-secondary">Browse Tips</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 FitQuest. Built with 💪 for fitness enthusiasts.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/user.js"></script>
+    <script src="js/storage.js"></script>
+    <script>
+        let posts = [];
+        let currentFilter = 'all';
+
+        // Mock community posts
+        const mockPosts = [
+            {
+                id: 1,
+                user: 'Ahmed Hassan',
+                avatar: 'AH',
+                content: 'Just completed my first 5K run! 🏃‍♂️ The training paid off and I feel amazing! Who else is training for a race?',
+                type: 'workouts',
+                likes: 24,
+                comments: 8,
+                time: '2 hours ago',
+                liked: false
+            },
+            {
+                id: 2,
+                user: 'Fatma Ali',
+                avatar: 'FA',
+                content: 'Unlocked the "7 Day Streak" achievement! 🔥 Consistency is key to success. Keep pushing everyone!',
+                type: 'achievements',
+                likes: 18,
+                comments: 5,
+                time: '4 hours ago',
+                liked: true
+            },
+            {
+                id: 3,
+                user: 'Mohamed Khaled',
+                avatar: 'MK',
+                content: 'Pro tip: Start your day with 10 minutes of stretching. It makes a huge difference in your energy levels! 💪',
+                type: 'tips',
+                likes: 31,
+                comments: 12,
+                time: '6 hours ago',
+                liked: false
+            },
+            {
+                id: 4,
+                user: 'Nour Ibrahim',
+                avatar: 'NI',
+                content: 'Completed the 30-day push-up challenge! Started with 5, now I can do 50 in a row. Never give up! 💪',
+                type: 'achievements',
+                likes: 42,
+                comments: 15,
+                time: '8 hours ago',
+                liked: true
+            },
+            {
+                id: 5,
+                user: 'Omar Farouk',
+                avatar: 'OF',
+                content: 'Morning workout done! 45 minutes of strength training. What\'s everyone else doing today?',
+                type: 'workouts',
+                likes: 16,
+                comments: 6,
+                time: '10 hours ago',
+                liked: false
+            },
+            {
+                id: 6,
+                user: 'Yasmin Ahmed',
+                avatar: 'YA',
+                content: 'Nutrition tip: Meal prep on Sundays saves so much time during the week. Batch cooking is a game changer! 🥗',
+                type: 'tips',
+                likes: 28,
+                comments: 9,
+                time: '12 hours ago',
+                liked: false
+            }
+        ];
+
+        // Initialize community page
+        document.addEventListener('DOMContentLoaded', function() {
+            posts = [...mockPosts];
+            loadPosts();
+        });
+
+        function loadPosts() {
+            const postsList = document.getElementById('postsList');
+            const filteredPosts = currentFilter === 'all' ? posts : posts.filter(post => post.type === currentFilter);
+            
+            postsList.innerHTML = filteredPosts.map(post => `
+                <div class="post-card" data-post-id="${post.id}">
+                    <div class="post-header">
+                        <div class="post-avatar">
+                            <span>${post.avatar}</span>
+                        </div>
+                        <div class="post-user">
+                            <span class="user-name">${post.user}</span>
+                            <span class="post-time">${post.time}</span>
+                        </div>
+                        <div class="post-type">
+                            <span class="type-badge type-${post.type}">${post.type}</span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>${post.content}</p>
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn ${post.liked ? 'liked' : ''}" onclick="toggleLike(${post.id})">
+                            <i class="fas fa-heart"></i>
+                            <span>${post.likes}</span>
+                        </button>
+                        <button class="action-btn" onclick="showComments(${post.id})">
+                            <i class="fas fa-comment"></i>
+                            <span>${post.comments}</span>
+                        </button>
+                        <button class="action-btn" onclick="sharePost(${post.id})">
+                            <i class="fas fa-share"></i>
+                            <span>Share</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterPosts(filter) {
+            currentFilter = filter;
+            
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            loadPosts();
+        }
+
+        function toggleLike(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                post.liked = !post.liked;
+                post.likes += post.liked ? 1 : -1;
+                loadPosts();
+                
+                // Show like animation
+                if (post.liked) {
+                    showLikeAnimation();
+                }
+            }
+        }
+
+        function showLikeAnimation() {
+            const animation = document.createElement('div');
+            animation.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                font-size: 3rem;
+                color: #ef4444;
+                z-index: 1000;
+                animation: likeBounce 1s ease-out forwards;
+                pointer-events: none;
+            `;
+            animation.innerHTML = '❤️';
+            
+            document.body.appendChild(animation);
+            
+            setTimeout(() => {
+                document.body.removeChild(animation);
+            }, 1000);
+        }
+
+        function showComments(postId) {
+            alert(`Comments for post ${postId} would open here in a real app!`);
+        }
+
+        function sharePost(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                const shareText = `Check out this post from FitQuest: "${post.content}"`;
+                
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'FitQuest Community Post',
+                        text: shareText,
+                        url: window.location.href
+                    });
+                } else {
+                    navigator.clipboard.writeText(shareText).then(() => {
+                        alert('Post copied to clipboard!');
+                    });
+                }
+            }
+        }
+
+        function addEmoji(emoji) {
+            const textarea = document.getElementById('postText');
+            textarea.value += emoji;
+            textarea.focus();
+        }
+
+        function createPost() {
+            const postText = document.getElementById('postText').value.trim();
+            if (!postText) {
+                alert('Please enter some content for your post!');
+                return;
+            }
+            
+            const currentUser = window.userManager.getUserData();
+            const newPost = {
+                id: Date.now(),
+                user: currentUser.username,
+                avatar: currentUser.username.split(' ').map(n => n[0]).join(''),
+                content: postText,
+                type: 'workouts',
+                likes: 0,
+                comments: 0,
+                time: 'Just now',
+                liked: false
+            };
+            
+            posts.unshift(newPost);
+            loadPosts();
+            document.getElementById('postText').value = '';
+            
+            // Show success message
+            showPostSuccess();
+        }
+
+        function showPostSuccess() {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 0.75rem;
+                box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+                z-index: 1000;
+                animation: slideInRight 0.5s ease-out;
+            `;
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Post shared successfully!</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.5s ease-in';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 3000);
+        }
+
+        // Add CSS for community page
+        const style = document.createElement('style');
+        style.textContent = `
+            /* Header Styles */
+            .community-header {
+                background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+                border-radius: 2rem;
+                padding: 3rem 2rem;
+                margin-bottom: 3rem;
+                position: relative;
+                overflow: hidden;
+                box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+            }
+            
+            .header-content {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                position: relative;
+                z-index: 2;
+            }
+            
+            .community-title {
+                font-size: 3rem;
+                font-weight: 800;
+                color: white;
+                margin-bottom: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .title-icon {
+                font-size: 3.5rem;
+                animation: bounce 2s infinite;
+            }
+            
+            .community-subtitle {
+                font-size: 1.25rem;
+                color: rgba(255, 255, 255, 0.9);
+                margin-bottom: 0;
+            }
+            
+            .header-decoration {
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 200px;
+                height: 200px;
+                pointer-events: none;
+            }
+            
+            .floating-users, .floating-heart, .floating-chat {
+                position: absolute;
+                font-size: 2rem;
+                animation: float 3s ease-in-out infinite;
+            }
+            
+            .floating-users {
+                top: 20px;
+                right: 20px;
+                animation-delay: 0s;
+            }
+            
+            .floating-heart {
+                top: 60px;
+                right: 80px;
+                animation-delay: 1s;
+            }
+            
+            .floating-chat {
+                top: 100px;
+                right: 40px;
+                animation-delay: 2s;
+            }
+            
+            /* Stats Cards */
+            .community-stats {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1.5rem;
+                margin-top: 2rem;
+            }
+            
+            .stat-card {
+                background: rgba(255, 255, 255, 0.15);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                border-radius: 1.5rem;
+                padding: 1.5rem;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                position: relative;
+                overflow: hidden;
+                transition: all 0.3s ease;
+            }
+            
+            .stat-card:hover {
+                transform: translateY(-5px);
+                background: rgba(255, 255, 255, 0.25);
+            }
+            
+            .stat-icon {
+                width: 60px;
+                height: 60px;
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 1rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.5rem;
+                color: white;
+            }
+            
+            .stat-info {
+                flex: 1;
+            }
+            
+            .stat-value {
+                display: block;
+                font-size: 2rem;
+                font-weight: 800;
+                color: white;
+                line-height: 1;
+            }
+            
+            .stat-label {
+                font-size: 0.9rem;
+                color: rgba(255, 255, 255, 0.8);
+                font-weight: 500;
+            }
+            
+            .stat-glow {
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+                animation: rotate 4s linear infinite;
+            }
+            
+            .progress-ring {
+                position: absolute;
+                top: 50%;
+                right: 1rem;
+                transform: translateY(-50%);
+            }
+            
+            .progress-ring-svg {
+                transform: rotate(-90deg);
+            }
+            
+            .progress-ring-circle {
+                stroke-dasharray: 157;
+                stroke-dashoffset: 157;
+                transition: stroke-dashoffset 0.5s ease;
+            }
+            
+            .progress-ring-fill {
+                stroke-dasharray: 157;
+                stroke-dashoffset: 157;
+                transition: stroke-dashoffset 0.5s ease;
+            }
+            
+            .post-composer {
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-lg);
+                padding: 1.5rem;
+                margin-bottom: 2rem;
+                box-shadow: var(--shadow-sm);
+            }
+            
+            .post-composer h3 {
+                font-size: 1.25rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin-bottom: 1rem;
+            }
+            
+            .composer-card {
+                display: flex;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .composer-avatar {
+                width: 50px;
+                height: 50px;
+                background: var(--primary-color);
+                color: white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.25rem;
+                font-weight: 700;
+                flex-shrink: 0;
+            }
+            
+            .composer-content {
+                flex: 1;
+            }
+            
+            .composer-content textarea {
+                width: 100%;
+                min-height: 100px;
+                padding: 1rem;
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-md);
+                background: var(--bg-primary);
+                color: var(--text-primary);
+                font-size: 1rem;
+                resize: vertical;
+                margin-bottom: 1rem;
+            }
+            
+            .composer-content textarea:focus {
+                outline: none;
+                border-color: var(--primary-color);
+                box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+            }
+            
+            .composer-actions {
+                display: flex;
+                gap: 1rem;
+                justify-content: flex-end;
+            }
+            
+            .posts-feed {
+                margin-bottom: 3rem;
+            }
+            
+            .feed-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 1.5rem;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .feed-header h3 {
+                font-size: 1.25rem;
+                font-weight: 700;
+                color: var(--text-primary);
+            }
+            
+            .feed-filters {
+                display: flex;
+                gap: 0.5rem;
+                flex-wrap: wrap;
+            }
+            
+            .filter-btn {
+                background: var(--bg-secondary);
+                color: var(--text-primary);
+                border: 1px solid var(--border-color);
+                padding: 0.5rem 1rem;
+                border-radius: var(--radius-md);
+                cursor: pointer;
+                transition: var(--transition);
+                font-size: 0.875rem;
+                font-weight: 500;
+            }
+            
+            .filter-btn:hover {
+                background: var(--primary-color);
+                color: white;
+                border-color: var(--primary-color);
+            }
+            
+            .filter-btn.active {
+                background: var(--primary-color);
+                color: white;
+                border-color: var(--primary-color);
+            }
+            
+            .posts-list {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .post-card {
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-lg);
+                padding: 1.5rem;
+                box-shadow: var(--shadow-sm);
+                transition: var(--transition);
+            }
+            
+            .post-card:hover {
+                transform: translateY(-2px);
+                box-shadow: var(--shadow-md);
+            }
+            
+            .post-header {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                margin-bottom: 1rem;
+            }
+            
+            .post-avatar {
+                width: 50px;
+                height: 50px;
+                background: var(--primary-color);
+                color: white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.25rem;
+                font-weight: 700;
+            }
+            
+            .post-user {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+            }
+            
+            .user-name {
+                font-weight: 600;
+                color: var(--text-primary);
+            }
+            
+            .post-time {
+                font-size: 0.875rem;
+                color: var(--text-muted);
+            }
+            
+            .post-type {
+                margin-left: auto;
+            }
+            
+            .type-badge {
+                padding: 0.25rem 0.75rem;
+                border-radius: var(--radius-sm);
+                font-size: 0.75rem;
+                font-weight: 600;
+                text-transform: uppercase;
+            }
+            
+            .type-badge.type-workouts {
+                background: #3b82f6;
+                color: white;
+            }
+            
+            .type-badge.type-achievements {
+                background: #f59e0b;
+                color: white;
+            }
+            
+            .type-badge.type-tips {
+                background: #10b981;
+                color: white;
+            }
+            
+            .post-content {
+                margin-bottom: 1rem;
+            }
+            
+            .post-content p {
+                color: var(--text-primary);
+                line-height: 1.6;
+                font-size: 1rem;
+            }
+            
+            .post-actions {
+                display: flex;
+                gap: 1rem;
+                padding-top: 1rem;
+                border-top: 1px solid var(--border-color);
+            }
+            
+            .action-btn {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                background: none;
+                border: none;
+                color: var(--text-secondary);
+                cursor: pointer;
+                transition: var(--transition);
+                padding: 0.5rem;
+                border-radius: var(--radius-md);
+            }
+            
+            .action-btn:hover {
+                background: var(--bg-tertiary);
+                color: var(--text-primary);
+            }
+            
+            .action-btn.liked {
+                color: #ef4444;
+            }
+            
+            .action-btn.liked:hover {
+                background: rgba(239, 68, 68, 0.1);
+            }
+            
+            .community-features {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .feature-card {
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-lg);
+                padding: 1.5rem;
+                box-shadow: var(--shadow-sm);
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .feature-icon {
+                width: 60px;
+                height: 60px;
+                background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+                border-radius: var(--radius-lg);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-size: 1.5rem;
+                flex-shrink: 0;
+            }
+            
+            .feature-content h3 {
+                font-size: 1.125rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin-bottom: 0.5rem;
+            }
+            
+            .feature-content p {
+                color: var(--text-secondary);
+                margin-bottom: 1rem;
+                line-height: 1.5;
+            }
+            
+            @keyframes likeBounce {
+                0% {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(0.5);
+                }
+                50% {
+                    opacity: 1;
+                    transform: translate(-50%, -50%) scale(1.2);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(1);
+                }
+            }
+            
+            @keyframes slideInRight {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOutRight {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+            
+            @keyframes bounce {
+                0%, 20%, 50%, 80%, 100% {
+                    transform: translateY(0);
+                }
+                40% {
+                    transform: translateY(-10px);
+                }
+                60% {
+                    transform: translateY(-5px);
+                }
+            }
+            
+            @keyframes float {
+                0%, 100% {
+                    transform: translateY(0px);
+                }
+                50% {
+                    transform: translateY(-20px);
+                }
+            }
+            
+            @keyframes rotate {
+                from {
+                    transform: rotate(0deg);
+                }
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+            
+            @media (max-width: 768px) {
+                .composer-card {
+                    flex-direction: column;
+                }
+                
+                .composer-actions {
+                    justify-content: center;
+                }
+                
+                .feed-header {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+                
+                .feature-card {
+                    flex-direction: column;
+                    text-align: center;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

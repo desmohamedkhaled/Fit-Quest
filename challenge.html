@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitQuest - Daily Challenge</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-dumbbell"></i>
+                <span>FitQuest</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="workout.html" class="nav-link">
+                        <i class="fas fa-dumbbell"></i> Workout
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="achievements.html" class="nav-link">
+                        <i class="fas fa-trophy"></i> Achievements
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">
+                        <i class="fas fa-user"></i> Profile
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="leaderboard.html" class="nav-link">
+                        <i class="fas fa-medal"></i> Leaderboard
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="challenge.html" class="nav-link">
+                        <i class="fas fa-fire"></i> Challenge
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="nutrition.html" class="nav-link">
+                        <i class="fas fa-apple-alt"></i> Nutrition
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="community.html" class="nav-link">
+                        <i class="fas fa-users"></i> Community
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings.html" class="nav-link">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">
+                        <i class="fas fa-info-circle"></i> About
+                    </a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="challenge-header">
+                <div class="header-content">
+                    <div class="header-text">
+                        <h1 class="challenge-title">
+                            <span class="title-icon">🔥</span>
+                            <span class="title-text">Daily Challenge</span>
+                        </h1>
+                        <p class="challenge-subtitle">Complete the daily challenge to earn bonus points!</p>
+                    </div>
+                    <div class="header-decoration">
+                        <div class="floating-fire">🔥</div>
+                        <div class="floating-trophy">🏆</div>
+                        <div class="floating-star">⭐</div>
+                    </div>
+                </div>
+                
+                <div class="challenge-stats">
+                    <div class="stat-card streak-stats">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="challengeStreak">0</span>
+                            <span class="stat-label">Day Streak</span>
+                        </div>
+                        <div class="stat-glow"></div>
+                    </div>
+                    <div class="stat-card completed-stats">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="challengesCompleted">0</span>
+                            <span class="stat-label">Completed</span>
+                        </div>
+                    </div>
+                    <div class="stat-card xp-stats">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="bonusXP">0</span>
+                            <span class="stat-label">Bonus Points</span>
+                        </div>
+                        <div class="progress-ring">
+                            <svg class="progress-ring-svg" width="60" height="60">
+                                <circle class="progress-ring-circle" cx="30" cy="30" r="25" fill="transparent" stroke="#e2e8f0" stroke-width="4"/>
+                                <circle class="progress-ring-fill" cx="30" cy="30" r="25" fill="transparent" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="daily-challenge" id="dailyChallenge">
+                <div class="challenge-card">
+                    <div class="challenge-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <div class="challenge-content">
+                        <h2 id="challengeTitle">Loading Challenge...</h2>
+                        <p id="challengeDescription">Please wait while we generate your daily challenge.</p>
+                        <div class="challenge-details">
+                            <div class="challenge-detail">
+                                <i class="fas fa-fire"></i>
+                                <span id="challengeCalories">0 calories</span>
+                            </div>
+                            <div class="challenge-detail">
+                                <i class="fas fa-clock"></i>
+                                <span id="challengeTime">0 minutes</span>
+                            </div>
+                            <div class="challenge-detail">
+                                <i class="fas fa-star"></i>
+                                <span id="challengeXP">+0 XP</span>
+                            </div>
+                        </div>
+                        <div class="challenge-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="challengeProgress"></div>
+                            </div>
+                            <span class="progress-text" id="challengeProgressText">0% Complete</span>
+                        </div>
+                    </div>
+                    <div class="challenge-actions">
+                        <button class="btn btn-primary challenge-btn" id="challengeButton" onclick="startChallenge()">
+                            <i class="fas fa-play"></i> Start Challenge
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="challenge-history">
+                <h3>Recent Challenges</h3>
+                <div class="history-list" id="challengeHistory">
+                    <div class="history-item">
+                        <div class="history-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="history-content">
+                            <span class="history-title">20 Push-ups Challenge</span>
+                            <span class="history-date">Yesterday</span>
+                        </div>
+                        <div class="history-xp">+25 XP</div>
+                    </div>
+                    <div class="history-item">
+                        <div class="history-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="history-content">
+                            <span class="history-title">5-Minute Plank Challenge</span>
+                            <span class="history-date">2 days ago</span>
+                        </div>
+                        <div class="history-xp">+30 XP</div>
+                    </div>
+                    <div class="history-item">
+                        <div class="history-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="history-content">
+                            <span class="history-title">30 Squats Challenge</span>
+                            <span class="history-date">3 days ago</span>
+                        </div>
+                        <div class="history-xp">+0 XP</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="challenge-tips">
+                <h3>💡 Challenge Tips</h3>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <i class="fas fa-lightbulb"></i>
+                        <h4>Stay Consistent</h4>
+                        <p>Complete challenges daily to build your streak and earn more XP.</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-target"></i>
+                        <h4>Set Goals</h4>
+                        <p>Break down complex challenges into smaller, manageable steps.</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-users"></i>
+                        <h4>Share Progress</h4>
+                        <p>Share your achievements with the community for extra motivation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 FitQuest. Built with 💪 for fitness enthusiasts.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/user.js"></script>
+    <script src="js/storage.js"></script>
+    <script>
+        let currentChallenge = null;
+        let challengeProgress = 0;
+
+        // Challenge templates
+        const challengeTemplates = [
+            {
+                title: "20 Push-ups Challenge",
+                description: "Complete 20 push-ups in one session to strengthen your upper body.",
+                calories: 30,
+                time: 5,
+                xp: 25,
+                type: "strength"
+            },
+            {
+                title: "5-Minute Plank Challenge",
+                description: "Hold a plank position for 5 minutes total (can be broken into sets).",
+                calories: 25,
+                time: 5,
+                xp: 30,
+                type: "core"
+            },
+            {
+                title: "30 Squats Challenge",
+                description: "Perform 30 squats with proper form to build leg strength.",
+                calories: 35,
+                time: 6,
+                xp: 20,
+                type: "legs"
+            },
+            {
+                title: "100 Jumping Jacks Challenge",
+                description: "Complete 100 jumping jacks for a full-body cardio workout.",
+                calories: 40,
+                time: 8,
+                xp: 25,
+                type: "cardio"
+            },
+            {
+                title: "10 Burpees Challenge",
+                description: "Master the burpee with 10 perfect repetitions for maximum intensity.",
+                calories: 50,
+                time: 10,
+                xp: 35,
+                type: "full-body"
+            },
+            {
+                title: "2-Minute Wall Sit Challenge",
+                description: "Hold a wall sit position for 2 minutes to build leg endurance.",
+                calories: 20,
+                time: 2,
+                xp: 20,
+                type: "endurance"
+            }
+        ];
+
+        // Initialize challenge page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDailyChallenge();
+            updateChallengeStats();
+            loadChallengeHistory();
+        });
+
+        function loadDailyChallenge() {
+            const today = new Date().toDateString();
+            const savedChallenge = window.storageManager.getDailyChallenge();
+            const isCompleted = window.storageManager.isChallengeCompleted();
+            
+            // Check if we have a challenge for today
+            if (savedChallenge && savedChallenge.date === today) {
+                currentChallenge = savedChallenge;
+            } else {
+                // Generate new challenge
+                currentChallenge = generateRandomChallenge();
+                currentChallenge.date = today;
+                window.storageManager.saveDailyChallenge(currentChallenge);
+            }
+            
+            displayChallenge(currentChallenge, isCompleted);
+        }
+
+        function generateRandomChallenge() {
+            const randomIndex = Math.floor(Math.random() * challengeTemplates.length);
+            return { ...challengeTemplates[randomIndex] };
+        }
+
+        function displayChallenge(challenge, isCompleted) {
+            document.getElementById('challengeTitle').textContent = challenge.title;
+            document.getElementById('challengeDescription').textContent = challenge.description;
+            document.getElementById('challengeCalories').textContent = `${challenge.calories} calories`;
+            document.getElementById('challengeTime').textContent = `${challenge.time} minutes`;
+            document.getElementById('challengeXP').textContent = `+${challenge.xp} XP`;
+            
+            const button = document.getElementById('challengeButton');
+            const progressFill = document.getElementById('challengeProgress');
+            const progressText = document.getElementById('challengeProgressText');
+            
+            if (isCompleted) {
+                button.innerHTML = '<i class="fas fa-check-circle"></i> Completed';
+                button.classList.remove('btn-primary');
+                button.classList.add('btn-success');
+                button.disabled = true;
+                progressFill.style.width = '100%';
+                progressText.textContent = '100% Complete';
+            } else {
+                button.innerHTML = '<i class="fas fa-play"></i> Start Challenge';
+                button.classList.remove('btn-success');
+                button.classList.add('btn-primary');
+                button.disabled = false;
+                progressFill.style.width = '0%';
+                progressText.textContent = '0% Complete';
+            }
+        }
+
+        function startChallenge() {
+            if (!currentChallenge) return;
+            
+            const button = document.getElementById('challengeButton');
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> In Progress...';
+            button.disabled = true;
+            
+            // Simulate challenge completion
+            setTimeout(() => {
+                completeChallenge();
+            }, 3000);
+        }
+
+        function completeChallenge() {
+            if (!currentChallenge) return;
+            
+            // Mark as completed
+            window.storageManager.markChallengeCompleted();
+            
+            // Add XP and update user data
+            const userData = window.userManager.completeChallenge(
+                currentChallenge.title, 
+                currentChallenge.xp
+            );
+            
+            // Update UI
+            const button = document.getElementById('challengeButton');
+            const progressFill = document.getElementById('challengeProgress');
+            const progressText = document.getElementById('challengeProgressText');
+            
+            button.innerHTML = '<i class="fas fa-check-circle"></i> Completed';
+            button.classList.remove('btn-primary');
+            button.classList.add('btn-success');
+            
+            progressFill.style.width = '100%';
+            progressText.textContent = '100% Complete';
+            
+            // Show success animation
+            showChallengeCompleteAnimation();
+            
+            // Update stats
+            updateChallengeStats();
+        }
+
+        function showChallengeCompleteAnimation() {
+            const animation = document.createElement('div');
+            animation.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                padding: 2rem 3rem;
+                border-radius: 1rem;
+                font-size: 1.5rem;
+                font-weight: 700;
+                z-index: 1000;
+                animation: challengeComplete 2s ease-out forwards;
+                box-shadow: 0 20px 40px rgba(16, 185, 129, 0.3);
+                text-align: center;
+            `;
+            animation.innerHTML = `
+                <div style="margin-bottom: 1rem;">
+                    <i class="fas fa-trophy" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                </div>
+                <div>Challenge Complete! 🎉</div>
+                <div style="font-size: 1rem; margin-top: 0.5rem; opacity: 0.9;">
+                    +${currentChallenge.xp} XP Earned
+                </div>
+            `;
+            
+            document.body.appendChild(animation);
+            
+            setTimeout(() => {
+                document.body.removeChild(animation);
+            }, 2000);
+        }
+
+        function updateChallengeStats() {
+            const userData = window.userManager.getUserData();
+            
+            // Calculate challenge streak (mock data)
+            const challengeStreak = Math.min(userData.streak, 7);
+            const challengesCompleted = Math.floor(userData.xp / 25); // Rough estimate
+            const bonusXP = challengesCompleted * 25;
+            
+            document.getElementById('challengeStreak').textContent = challengeStreak;
+            document.getElementById('challengesCompleted').textContent = challengesCompleted;
+            document.getElementById('bonusXP').textContent = bonusXP;
+        }
+
+        function loadChallengeHistory() {
+            // Mock challenge history
+            const history = [
+                { title: "20 Push-ups Challenge", date: "Yesterday", xp: 25, completed: true },
+                { title: "5-Minute Plank Challenge", date: "2 days ago", xp: 30, completed: true },
+                { title: "30 Squats Challenge", date: "3 days ago", xp: 20, completed: false },
+                { title: "100 Jumping Jacks Challenge", date: "4 days ago", xp: 25, completed: true },
+                { title: "10 Burpees Challenge", date: "5 days ago", xp: 35, completed: false }
+            ];
+            
+            const container = document.getElementById('challengeHistory');
+            container.innerHTML = history.map(challenge => `
+                <div class="history-item">
+                    <div class="history-icon">
+                        <i class="fas fa-${challenge.completed ? 'check-circle' : 'times-circle'}"></i>
+                    </div>
+                    <div class="history-content">
+                        <span class="history-title">${challenge.title}</span>
+                        <span class="history-date">${challenge.date}</span>
+                    </div>
+                    <div class="history-xp">${challenge.completed ? '+' : ''}${challenge.xp} XP</div>
+                </div>
+            `).join('');
+        }
+
+        // Add CSS for challenge page
+        const style = document.createElement('style');
+        style.textContent = `
+            /* Header Styles */
+            .challenge-header {
+                background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+                border-radius: 2rem;
+                padding: 3rem 2rem;
+                margin-bottom: 3rem;
+                position: relative;
+                overflow: hidden;
+                box-shadow: 0 20px 40px rgba(245, 158, 11, 0.3);
+            }
+            
+            .header-content {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                position: relative;
+                z-index: 2;
+            }
+            
+            .challenge-title {
+                font-size: 3rem;
+                font-weight: 800;
+                color: white;
+                margin-bottom: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .title-icon {
+                font-size: 3.5rem;
+                animation: bounce 2s infinite;
+            }
+            
+            .challenge-subtitle {
+                font-size: 1.25rem;
+                color: rgba(255, 255, 255, 0.9);
+                margin-bottom: 0;
+            }
+            
+            .header-decoration {
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 200px;
+                height: 200px;
+                pointer-events: none;
+            }
+            
+            .floating-fire, .floating-trophy, .floating-star {
+                position: absolute;
+                font-size: 2rem;
+                animation: float 3s ease-in-out infinite;
+            }
+            
+            .floating-fire {
+                top: 20px;
+                right: 20px;
+                animation-delay: 0s;
+            }
+            
+            .floating-trophy {
+                top: 60px;
+                right: 80px;
+                animation-delay: 1s;
+            }
+            
+            .floating-star {
+                top: 100px;
+                right: 40px;
+                animation-delay: 2s;
+            }
+            
+            /* Stats Cards */
+            .challenge-stats {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1.5rem;
+                margin-top: 2rem;
+            }
+            
+            .stat-card {
+                background: rgba(255, 255, 255, 0.15);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                border-radius: 1.5rem;
+                padding: 1.5rem;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                position: relative;
+                overflow: hidden;
+                transition: all 0.3s ease;
+            }
+            
+            .stat-card:hover {
+                transform: translateY(-5px);
+                background: rgba(255, 255, 255, 0.25);
+            }
+            
+            .stat-icon {
+                width: 60px;
+                height: 60px;
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 1rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.5rem;
+                color: white;
+            }
+            
+            .stat-info {
+                flex: 1;
+            }
+            
+            .stat-value {
+                display: block;
+                font-size: 2rem;
+                font-weight: 800;
+                color: white;
+                line-height: 1;
+            }
+            
+            .stat-label {
+                font-size: 0.9rem;
+                color: rgba(255, 255, 255, 0.8);
+                font-weight: 500;
+            }
+            
+            .stat-glow {
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+                animation: rotate 4s linear infinite;
+            }
+            
+            .progress-ring {
+                position: absolute;
+                top: 50%;
+                right: 1rem;
+                transform: translateY(-50%);
+            }
+            
+            .progress-ring-svg {
+                transform: rotate(-90deg);
+            }
+            
+            .progress-ring-circle {
+                stroke-dasharray: 157;
+                stroke-dashoffset: 157;
+                transition: stroke-dashoffset 0.5s ease;
+            }
+            
+            .progress-ring-fill {
+                stroke-dasharray: 157;
+                stroke-dashoffset: 157;
+                transition: stroke-dashoffset 0.5s ease;
+            }
+            
+            .daily-challenge {
+                margin-bottom: 3rem;
+            }
+            
+            .challenge-card {
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-xl);
+                padding: 2rem;
+                box-shadow: var(--shadow-lg);
+                display: flex;
+                align-items: center;
+                gap: 2rem;
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .challenge-card::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%);
+                animation: challengeGlow 4s ease-in-out infinite;
+            }
+            
+            @keyframes challengeGlow {
+                0%, 100% { transform: translate(0, 0) rotate(0deg); }
+                50% { transform: translate(-20px, -20px) rotate(180deg); }
+            }
+            
+            @keyframes bounce {
+                0%, 20%, 50%, 80%, 100% {
+                    transform: translateY(0);
+                }
+                40% {
+                    transform: translateY(-10px);
+                }
+                60% {
+                    transform: translateY(-5px);
+                }
+            }
+            
+            @keyframes float {
+                0%, 100% {
+                    transform: translateY(0px);
+                }
+                50% {
+                    transform: translateY(-20px);
+                }
+            }
+            
+            @keyframes rotate {
+                from {
+                    transform: rotate(0deg);
+                }
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+            
+            .challenge-icon {
+                width: 80px;
+                height: 80px;
+                background: linear-gradient(135deg, #f59e0b, #ef4444);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+                color: white;
+                box-shadow: var(--shadow-lg);
+                position: relative;
+                z-index: 1;
+            }
+            
+            .challenge-content {
+                flex: 1;
+                position: relative;
+                z-index: 1;
+            }
+            
+            .challenge-content h2 {
+                font-size: 1.75rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin-bottom: 0.5rem;
+            }
+            
+            .challenge-content p {
+                color: var(--text-secondary);
+                margin-bottom: 1.5rem;
+                font-size: 1.125rem;
+            }
+            
+            .challenge-details {
+                display: flex;
+                gap: 2rem;
+                margin-bottom: 1.5rem;
+                flex-wrap: wrap;
+            }
+            
+            .challenge-detail {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                color: var(--text-secondary);
+                font-weight: 500;
+            }
+            
+            .challenge-detail i {
+                color: var(--warning-color);
+            }
+            
+            .challenge-progress {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .challenge-progress .progress-bar {
+                flex: 1;
+                height: 8px;
+                background: var(--bg-tertiary);
+                border-radius: 4px;
+                overflow: hidden;
+            }
+            
+            .challenge-progress .progress-fill {
+                height: 100%;
+                background: linear-gradient(90deg, #f59e0b, #ef4444);
+                border-radius: 4px;
+                transition: width 0.5s ease-in-out;
+            }
+            
+            .challenge-progress .progress-text {
+                font-size: 0.875rem;
+                font-weight: 600;
+                color: var(--text-secondary);
+                min-width: 100px;
+            }
+            
+            .challenge-actions {
+                position: relative;
+                z-index: 1;
+            }
+            
+            .challenge-btn {
+                padding: 1rem 2rem;
+                font-size: 1.125rem;
+                font-weight: 600;
+            }
+            
+            .challenge-history {
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-lg);
+                padding: 1.5rem;
+                margin-bottom: 2rem;
+                box-shadow: var(--shadow-sm);
+            }
+            
+            .challenge-history h3 {
+                font-size: 1.25rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin-bottom: 1rem;
+            }
+            
+            .history-list {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .history-item {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                padding: 1rem;
+                background: var(--bg-primary);
+                border-radius: var(--radius-md);
+                border: 1px solid var(--border-color);
+            }
+            
+            .history-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.25rem;
+            }
+            
+            .history-item:has(.fa-check-circle) .history-icon {
+                background: var(--success-color);
+                color: white;
+            }
+            
+            .history-item:has(.fa-times-circle) .history-icon {
+                background: var(--danger-color);
+                color: white;
+            }
+            
+            .history-content {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+            }
+            
+            .history-title {
+                font-weight: 600;
+                color: var(--text-primary);
+            }
+            
+            .history-date {
+                font-size: 0.875rem;
+                color: var(--text-muted);
+            }
+            
+            .history-xp {
+                font-weight: 700;
+                color: var(--primary-color);
+            }
+            
+            .challenge-tips {
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-lg);
+                padding: 1.5rem;
+                box-shadow: var(--shadow-sm);
+            }
+            
+            .challenge-tips h3 {
+                font-size: 1.25rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin-bottom: 1rem;
+            }
+            
+            .tips-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+            
+            .tip-card {
+                background: var(--bg-primary);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-md);
+                padding: 1rem;
+                text-align: center;
+            }
+            
+            .tip-card i {
+                font-size: 2rem;
+                color: var(--primary-color);
+                margin-bottom: 0.5rem;
+            }
+            
+            .tip-card h4 {
+                font-size: 1rem;
+                font-weight: 600;
+                color: var(--text-primary);
+                margin-bottom: 0.5rem;
+            }
+            
+            .tip-card p {
+                font-size: 0.875rem;
+                color: var(--text-secondary);
+            }
+            
+            @keyframes challengeComplete {
+                0% {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(0.5);
+                }
+                50% {
+                    opacity: 1;
+                    transform: translate(-50%, -50%) scale(1.1);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(1);
+                }
+            }
+            
+            @media (max-width: 768px) {
+                .challenge-card {
+                    flex-direction: column;
+                    text-align: center;
+                }
+                
+                .challenge-details {
+                    justify-content: center;
+                }
+                
+                .challenge-progress {
+                    flex-direction: column;
+                    gap: 0.5rem;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
